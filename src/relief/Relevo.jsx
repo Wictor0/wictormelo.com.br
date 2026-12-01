@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { TopoTrace } from '../components/Topo.jsx';
 import './relevo.css';
 
 // Pernambuco em 3D, como um extra. A página mostra sempre o mapa 2D; o relevo
@@ -125,9 +126,7 @@ export default function Relevo({ viewBox, label, cta, onExplore }) {
   useEffect(() => { setCan(hasWebGL()); }, []);
   return (
     <div className="relevo" style={{ aspectRatio: viewBox.split(/\s+/).slice(2).join(' / ') }}>
-      <svg className="relevo-2d" role="img" aria-label={label} viewBox={viewBox}>
-        <use href="#pe-topo" />
-      </svg>
+      <TopoTrace className="relevo-2d" label={label} viewBox={viewBox} slice={false} style={{ height: "100%" }} />
       {can && (
         <button type="button" className="relevo-btn mono" onClick={onExplore} onPointerEnter={prefetchRelevo} onFocus={prefetchRelevo} onTouchStart={prefetchRelevo}>
           {cta} ↗
