@@ -3,8 +3,8 @@ export const cases = [
  {
   "slug": "recria",
   "num": {
-   "pt": "01/10",
-   "en": "01/10"
+   "pt": "01/13",
+   "en": "01/13"
   },
   "label": {
    "pt": "Obra 01, mai 2023 → hoje",
@@ -211,8 +211,8 @@ export const cases = [
  {
   "slug": "agora",
   "num": {
-   "pt": "02/10",
-   "en": "02/10"
+   "pt": "02/13",
+   "en": "02/13"
   },
   "label": {
    "pt": "Obra 02, jul 2024 → nov 2025",
@@ -373,8 +373,8 @@ export const cases = [
  {
   "slug": "munganga",
   "num": {
-   "pt": "03/10",
-   "en": "03/10"
+   "pt": "03/13",
+   "en": "03/13"
   },
   "label": {
    "pt": "Obra 03, ago 2024 → dez 2025",
@@ -525,8 +525,8 @@ export const cases = [
  {
   "slug": "copiba",
   "num": {
-   "pt": "04/10",
-   "en": "04/10"
+   "pt": "04/13",
+   "en": "04/13"
   },
   "label": {
    "pt": "Obra 04, fev → mar 2025",
@@ -678,8 +678,8 @@ export const cases = [
  {
   "slug": "econecta",
   "num": {
-   "pt": "05/10",
-   "en": "05/10"
+   "pt": "05/13",
+   "en": "05/13"
   },
   "label": {
    "pt": "Obra 05, nov → dez 2024",
@@ -808,8 +808,8 @@ export const cases = [
  {
   "slug": "skill-sphere",
   "num": {
-   "pt": "06/10",
-   "en": "06/10"
+   "pt": "06/13",
+   "en": "06/13"
   },
   "label": {
    "pt": "Obra 06, dez 2024",
@@ -919,8 +919,8 @@ export const cases = [
  {
   "slug": "nivelo",
   "num": {
-   "pt": "07/10",
-   "en": "07/10"
+   "pt": "07/13",
+   "en": "07/13"
   },
   "label": {
    "pt": "Obra 07, out 2024",
@@ -1030,8 +1030,8 @@ export const cases = [
  {
   "slug": "asp-pe",
   "num": {
-   "pt": "08/10",
-   "en": "08/10"
+   "pt": "08/13",
+   "en": "08/13"
   },
   "label": {
    "pt": "Obra 08, jan → mar 2025",
@@ -1119,8 +1119,8 @@ export const cases = [
  {
   "slug": "gozo-escopico",
   "num": {
-   "pt": "09/10 · projeto pessoal",
-   "en": "09/10 · personal project"
+   "pt": "09/13 · projeto pessoal",
+   "en": "09/13 · personal project"
   },
   "label": {
    "pt": "Obra 09, set 2026 → hoje",
@@ -1338,8 +1338,8 @@ export const cases = [
  {
   "slug": "gozo-literario",
   "num": {
-   "pt": "10/10 · projeto pessoal",
-   "en": "10/10 · personal project"
+   "pt": "10/13 · projeto pessoal",
+   "en": "10/13 · personal project"
   },
   "label": {
    "pt": "Obra 10, set 2026 → hoje",
@@ -1557,6 +1557,415 @@ export const cases = [
     "html": {
      "pt": "Prints com perfis e dados fictícios. Dados e capas: Google Books e Open Library; capas e imagens são de seus respectivos detentores.",
      "en": "Screenshots use fictional profiles and data. Book data and covers: Google Books and Open Library; covers and images belong to their respective owners."
+    }
+   },
+   {
+    "t": "next",
+    "slug": "musa"
+   }
+  ]
+ },
+ {
+  "slug": "musa",
+  "num": {
+   "pt": "11/13 · feito na SELVA",
+   "en": "11/13 · made at SELVA"
+  },
+  "label": {
+   "pt": "Obra 11, 2026",
+   "en": "Work 11, 2026"
+  },
+  "title": {
+   "type": "logo",
+   "src": "/assets/selva-musa-logo.svg",
+   "alt": "Musa",
+   "h": 96
+  },
+  "tag": {
+   "pt": "Gestão de resíduos com cara de futuro.",
+   "en": "Waste management that looks like the future."
+  },
+  "ficha": [
+   {
+    "k": {
+     "pt": "Papel",
+     "en": "Role"
+    },
+    "v": {
+     "pt": "Desenvolvimento front-end no Webflow",
+     "en": "Front-end development in Webflow"
+    }
+   },
+   {
+    "k": {
+     "pt": "Design",
+     "en": "Design"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Agência",
+     "en": "Agency"
+    },
+    "v": {
+     "pt": "SELVA Agency",
+     "en": "SELVA Agency"
+    }
+   },
+   {
+    "k": null,
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.musa.co/\" target=\"_blank\" rel=\"noopener\">musa.co ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.musa.co/\" target=\"_blank\" rel=\"noopener\">musa.co ↗</a>"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "t": "cover",
+    "src": "/assets/selva-musa-1.jpg",
+    "alt": {
+     "pt": "Musa, página inicial",
+     "en": "Musa, home page"
+    },
+    "ar": "9 / 5",
+    "bg": "#E6DECF",
+    "maxh": false
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O desafio",
+     "en": "The challenge"
+    },
+    "html": {
+     "pt": "A Musa vende solução e futuro em gestão de resíduos, e o site antigo não mostrava isso. A reformulação precisava passar tecnologia e modernidade sem ficar pesada, e ainda render bem no Google.",
+     "en": "Musa sells solutions and a future for waste management, and the old site did not show it. The redesign had to convey technology and modernity without getting heavy, and still perform well on Google."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O que eu fiz",
+     "en": "What I did"
+    },
+    "html": {
+     "pt": "O design é do Rafael Affonso, e eu fiz o desenvolvimento no Webflow. As entradas de seção, as animações, a interação com o mouse e as curvas e linhas foram pensadas para dar a sensação de futuro, sempre de olho no peso da página.",
+     "en": "The design is by Rafael Affonso, and I built it in Webflow. Section reveals, animations, mouse interaction and the curves and lines were made to feel like the future, always keeping an eye on page weight."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "Resultado",
+     "en": "Result"
+    },
+    "html": {
+     "pt": "Um site leve, que carrega rápido e conversa com o jeito que a Musa quer ser vista.",
+     "en": "A light site that loads fast and matches how Musa wants to be seen."
+    }
+   },
+   {
+    "t": "images",
+    "imgs": [
+     {
+      "src": "/assets/selva-musa-2.jpg",
+      "alt": {
+       "pt": "Musa, seção de serviços",
+       "en": "Musa, services section"
+      }
+     }
+    ]
+   },
+   {
+    "t": "images",
+    "imgs": [
+     {
+      "src": "/assets/selva-musa-3.jpg",
+      "alt": {
+       "pt": "Musa, etapas da plataforma",
+       "en": "Musa, platform steps"
+      }
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "html": {
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
+    }
+   },
+   {
+    "t": "next",
+    "slug": "aika"
+   }
+  ]
+ },
+ {
+  "slug": "aika",
+  "num": {
+   "pt": "12/13 · feito na SELVA",
+   "en": "12/13 · made at SELVA"
+  },
+  "label": {
+   "pt": "Obra 12, 2026",
+   "en": "Work 12, 2026"
+  },
+  "title": {
+   "type": "logo",
+   "src": "/assets/selva-aika-logo.svg",
+   "alt": "Aiká Body & Soul",
+   "h": 110
+  },
+  "tag": {
+   "pt": "Uma loja com a calma da marca.",
+   "en": "A store with the brand's calm."
+  },
+  "ficha": [
+   {
+    "k": {
+     "pt": "Papel",
+     "en": "Role"
+    },
+    "v": {
+     "pt": "Desenvolvimento da loja na Shopify",
+     "en": "Store development in Shopify"
+    }
+   },
+   {
+    "k": {
+     "pt": "Design",
+     "en": "Design"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Agência",
+     "en": "Agency"
+    },
+    "v": {
+     "pt": "SELVA Agency",
+     "en": "SELVA Agency"
+    }
+   },
+   {
+    "k": null,
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.aikabodysoul.com/\" target=\"_blank\" rel=\"noopener\">aikabodysoul.com ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.aikabodysoul.com/\" target=\"_blank\" rel=\"noopener\">aikabodysoul.com ↗</a>"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "t": "cover",
+    "src": "/assets/selva-aika-1.jpg",
+    "alt": {
+     "pt": "Aiká Body & Soul, página inicial",
+     "en": "Aiká Body & Soul, home page"
+    },
+    "ar": "9 / 5",
+    "bg": "#E6DECF",
+    "maxh": false
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O desafio",
+     "en": "The challenge"
+    },
+    "html": {
+     "pt": "A Aiká tinha acabado de passar por um rebranding e precisava de uma loja mais moderna, que combinasse com a nova fase e passasse o conforto dos produtos.",
+     "en": "Aiká had just been through a rebrand and needed a more modern store that matched the new phase and conveyed the comfort of its products."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O que eu fiz",
+     "en": "What I did"
+    },
+    "html": {
+     "pt": "O design é da Gihany Aiub, e eu desenvolvi a loja na Shopify, fluida, elegante e mais interativa, com foco na compra.",
+     "en": "The design is by Gihany Aiub, and I built the store in Shopify, fluid, elegant and more interactive, focused on purchase."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "Resultado",
+     "en": "Result"
+    },
+    "html": {
+     "pt": "Uma loja que passa a calma da marca e leva a pessoa até a compra.",
+     "en": "A store that carries the brand's calm and guides people to checkout."
+    }
+   },
+   {
+    "t": "images",
+    "imgs": [
+     {
+      "src": "/assets/selva-aika-2.jpg",
+      "alt": {
+       "pt": "Aiká Body & Soul, vitrine de kits",
+       "en": "Aiká Body & Soul, product kits"
+      }
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "html": {
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
+    }
+   },
+   {
+    "t": "next",
+    "slug": "scaffold-play"
+   }
+  ]
+ },
+ {
+  "slug": "scaffold-play",
+  "num": {
+   "pt": "13/13 · feito na SELVA",
+   "en": "13/13 · made at SELVA"
+  },
+  "label": {
+   "pt": "Obra 13, 2025",
+   "en": "Work 13, 2025"
+  },
+  "title": {
+   "type": "logo",
+   "src": "/assets/selva-scaffold-logo.svg",
+   "alt": "Scaffold Play",
+   "h": 62
+  },
+  "tag": {
+   "pt": "Um site simples que não perde nenhum inscrito.",
+   "en": "A simple site that never loses a sign-up."
+  },
+  "ficha": [
+   {
+    "k": {
+     "pt": "Papel",
+     "en": "Role"
+    },
+    "v": {
+     "pt": "Desenvolvimento em WordPress · Automação no n8n",
+     "en": "WordPress development · n8n automation"
+    }
+   },
+   {
+    "k": {
+     "pt": "Stack",
+     "en": "Stack"
+    },
+    "v": {
+     "pt": "WordPress · Gutenberg · n8n",
+     "en": "WordPress · Gutenberg · n8n"
+    }
+   },
+   {
+    "k": {
+     "pt": "Design",
+     "en": "Design"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Agência",
+     "en": "Agency"
+    },
+    "v": {
+     "pt": "SELVA Agency",
+     "en": "SELVA Agency"
+    }
+   },
+   {
+    "k": null,
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://scaffoldplay.com.br/\" target=\"_blank\" rel=\"noopener\">scaffoldplay.com.br ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://scaffoldplay.com.br/\" target=\"_blank\" rel=\"noopener\">scaffoldplay.com.br ↗</a>"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "t": "cover",
+    "src": "/assets/selva-scaffold-1.jpg",
+    "alt": {
+     "pt": "Scaffold Play, página inicial",
+     "en": "Scaffold Play, home page"
+    },
+    "ar": "9 / 5",
+    "bg": "#E6DECF",
+    "maxh": false
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O desafio",
+     "en": "The challenge"
+    },
+    "html": {
+     "pt": "A Scaffold Play precisava de um site simples, intuitivo e que performasse bem. Além do site, tudo o que as pessoas preenchem nele tinha que chegar certinho numa automação no n8n, com segurança e sem perder nenhum dado.",
+     "en": "Scaffold Play needed a simple, intuitive site that performed well. Beyond the site, everything people fill in had to reach an n8n automation exactly, securely and without losing any data."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O que eu fiz",
+     "en": "What I did"
+    },
+    "html": {
+     "pt": "O design é do Rafael Affonso. Eu desenvolvi o site em WordPress puro, no Gutenberg, sem page builder, e liguei os formulários à automação no n8n, que foi o maior desafio do projeto.",
+     "en": "The design is by Rafael Affonso. I built the site in plain WordPress, with Gutenberg and no page builder, and connected the forms to the n8n automation, which was the hardest part of the project."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "Resultado",
+     "en": "Result"
+    },
+    "html": {
+     "pt": "O site está no ar, recebe muitos acessos e já alimenta uma lista de mais de 900 inscritos na newsletter.",
+     "en": "The site is live, gets plenty of traffic and already feeds a newsletter list of more than 900 subscribers."
+    }
+   },
+   {
+    "t": "images",
+    "imgs": [
+     {
+      "src": "/assets/selva-scaffold-2.jpg",
+      "alt": {
+       "pt": "Scaffold Play, página Play",
+       "en": "Scaffold Play, Play page"
+      }
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "html": {
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
     }
    },
    {

@@ -73,7 +73,7 @@ export const sobre = {
 export const obras = {
   label: { pt: '02 / Obras', en: '02 / Work' },
   title: { pt: 'Índice de obras', en: 'Index of work' },
-  meta: { pt: '10 projetos · 2023 → 2026', en: '10 projects · 2023 → 2026' },
+  meta: { pt: '13 projetos · 2023 → 2026', en: '13 projects · 2023 → 2026' },
   cols: { pt: ['Nº', 'Projeto', 'Tipo', 'Papel', 'Período'], en: ['No.', 'Project', 'Type', 'Role', 'Period'] },
   // logo: dark = versão escura (img) ou mask = classe CSS de máscara; color = versão colorida no hover
   rows: [
@@ -87,6 +87,10 @@ export const obras = {
     { slug: 'asp-pe', thumb: A('f1d003665efb.jpg'), c: '#0E7A3A', name: 'ASP-PE', logo: { mask: 'lg-asp', color: A('fcbdbced729e.png'), h: 44, ar: '410 / 415' }, type: { pt: 'Site institucional', en: 'Non-profit website' }, role: { pt: 'Dev web voluntário', en: 'Volunteer web dev' }, period: { pt: 'jan → mar 2025', en: 'Jan → Mar 2025' } },
     { slug: 'gozo-escopico', thumb: A('97622f01ccf2.jpg'), c: '#f85101', name: 'Gozo Escópico', logo: { mask: 'lg-gozo', color: A('e09edc8128ae.svg'), h: 40, ar: '516 / 200' }, type: { pt: 'App web de cinema · pessoal', en: 'Film web app · personal' }, role: { pt: 'Produto · Design · Full-stack', en: 'Product · Design · Full-stack' }, period: { pt: 'set 2026 → hoje', en: 'Sep 2026 → now' } },
     { slug: 'gozo-literario', thumb: A('lit-capa.jpg'), c: '#F15833', name: 'Gozo Literário', logo: { mask: 'lg-literario', color: A('lit-logo.svg'), h: 52, ar: '1537 / 1023' }, type: { pt: 'Clube de leitura · pessoal', en: 'Reading club · personal' }, role: { pt: 'Produto · Design · Full-stack', en: 'Product · Design · Full-stack' }, period: { pt: 'set 2026 → hoje', en: 'Sep 2026 → now' } },
+    // feitos na SELVA Agency, com autorização; o logo da marca é escuro, e no hover ganha a cor da obra (--c)
+    { slug: 'musa', thumb: A('selva-musa-1.jpg'), c: '#D9773F', name: 'Musa', logo: { mask: 'lg-musa', color: A('selva-musa-logo.svg'), h: 34, ar: '100 / 30' }, type: { pt: 'Gestão de resíduos', en: 'Waste management' }, role: { pt: 'Dev Webflow · SELVA', en: 'Webflow dev · SELVA' }, period: { pt: '2026', en: '2026' } },
+    { slug: 'aika', thumb: A('selva-aika-1.jpg'), c: '#B8862A', name: 'Aiká Body & Soul', logo: { mask: 'lg-aika', color: A('selva-aika-logo.svg'), h: 40, ar: '87 / 39' }, type: { pt: 'E-commerce de bem-estar', en: 'Wellness e-commerce' }, role: { pt: 'Dev Shopify · SELVA', en: 'Shopify dev · SELVA' }, period: { pt: '2026', en: '2026' } },
+    { slug: 'scaffold-play', thumb: A('selva-scaffold-1.jpg'), c: '#E2561B', name: 'Scaffold Play', logo: { mask: 'lg-scaffold', color: A('selva-scaffold-logo.svg'), h: 26, ar: '1102 / 168' }, type: { pt: 'Educação para líderes', en: 'Leadership learning' }, role: { pt: 'Dev WordPress · n8n · SELVA', en: 'WordPress · n8n dev · SELVA' }, period: { pt: '2025', en: '2025' } },
   ],
 };
 
