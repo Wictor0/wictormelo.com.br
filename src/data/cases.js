@@ -109,10 +109,10 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
-      "src": "/assets/4939ff8dc2d6.jpg",
+      "src": "/assets/recria-solucao.jpg",
       "alt": {
-       "pt": "Recria, descarte, coleta e marketplace",
-       "en": "Recria, disposal, collection and marketplace"
+       "pt": "Recria, hub com marketplace, conteúdos e conquistas",
+       "en": "Recria, hub with marketplace, content and achievements"
       }
      },
      {
@@ -270,12 +270,12 @@ export const cases = [
   "blocks": [
    {
     "t": "cover",
-    "src": "/assets/75bce4c3335a.jpg",
+    "src": "/assets/agora-capa.jpg",
     "alt": {
      "pt": "Ágora, capa",
      "en": "Ágora, cover"
     },
-    "ar": "16 / 9",
+    "ar": "2062 / 1059",
     "bg": "#4A2A45",
     "maxh": false
    },
@@ -737,12 +737,12 @@ export const cases = [
   "blocks": [
    {
     "t": "cover",
-    "src": "/assets/ec6ccaa809df.jpg",
+    "src": "/assets/econecta-capa.jpg",
     "alt": {
      "pt": "EConecta, capa",
      "en": "EConecta, cover"
     },
-    "ar": "16 / 9",
+    "ar": "2062 / 1080",
     "bg": "#0E8A45",
     "maxh": false
    },
@@ -761,7 +761,7 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
-      "src": "/assets/fa8be498dc1d.jpg",
+      "src": "/assets/econecta-solucao.jpg",
       "alt": {
        "pt": "EConecta, apresentação",
        "en": "EConecta, presentation"
@@ -978,12 +978,12 @@ export const cases = [
   "blocks": [
    {
     "t": "cover",
-    "src": "/assets/8c41add5c0db.jpg",
+    "src": "/assets/nivelo-capa.jpg",
     "alt": {
      "pt": "Nivelo, capa",
      "en": "Nivelo, cover"
     },
-    "ar": "16 / 9",
+    "ar": "2062 / 1059",
     "bg": "#1E9AD6",
     "maxh": false
    },

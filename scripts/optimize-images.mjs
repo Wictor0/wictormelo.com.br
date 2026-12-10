@@ -20,6 +20,7 @@ const widthsFor = (w) => {
   const ws = new Set([w]);
   if (w >= 700) ws.add(480);
   if (w >= 1300) ws.add(960);
+  if (w >= 2000) ws.add(1600);
   return [...ws].sort((a, b) => a - b);
 };
 
