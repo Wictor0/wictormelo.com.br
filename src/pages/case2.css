@@ -61,6 +61,9 @@
 .c2-gal.is-pinned .c2-gal-stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .c2-gal.is-pinned .c2-gal-track{overflow:visible;scroll-snap-type:none;will-change:transform}
 
+.c2-single{margin:24px var(--pad) 0}
+.c2-single img{display:block;width:100%;height:auto;border:1.5px solid #181614}
+.c2-single figcaption{padding-top:14px;font-size:11px;opacity:.55}
 .c2-note{margin:24px var(--pad) 0;font-size:10px;opacity:.55}
 .c2-next{padding:60px var(--pad) 80px}
 
@@ -68,6 +71,8 @@
 .c2{--pad:20px;--bar:52px}
 .c2-bar-row{gap:12px}
 .c2-mini .c2-num,.c2-peek{display:none}
+.c2-mini{flex:0 1 auto;min-width:0}
+.c2-mini img{max-width:min(72px,18vw);max-height:18px;height:auto!important;object-fit:contain}
 .c2-right{gap:14px}
 .c2-f{border-right:0;border-bottom:1px solid rgba(24,22,20,.25)}
 .c2-ficha{grid-template-columns:minmax(0,1fr)}

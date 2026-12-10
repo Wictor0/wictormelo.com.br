@@ -2,7 +2,6 @@
 export const cases = [
  {
   "slug": "recria",
-  "layout": "v2",
   "num": {
    "pt": "01/13",
    "en": "01/13"

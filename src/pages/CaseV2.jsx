@@ -133,6 +133,15 @@ function Gallery({ imgs, t }) {
   };
 
   const n = imgs.length;
+  // uma imagem só não precisa de carrossel: entra inteira, na largura da página
+  if (n === 1) {
+    return (
+      <figure className="c2-single">
+        <Pic src={imgs[0].src} sizes="100vw" alt={t(imgs[0].alt)} loading="lazy" />
+        <figcaption className="mono">{t(imgs[0].alt)}</figcaption>
+      </figure>
+    );
+  }
   return (
     <section className={`c2-gal${pinned ? ' is-pinned' : ''}`} ref={wrap} style={pinned && h ? { height: h } : undefined} aria-label={t(TXT.gallery)}>
       <div className="c2-gal-stage">
