@@ -2,6 +2,7 @@
 export const cases = [
  {
   "slug": "recria",
+  "layout": "v2",
   "num": {
    "pt": "01/13",
    "en": "01/13"
@@ -1847,9 +1848,9 @@ export const cases = [
   },
   "title": {
    "type": "logo",
-   "src": "/assets/selva-scaffold-logo.svg",
+   "src": "/assets/selva-play-logo.svg",
    "alt": "Scaffold Play",
-   "h": 62
+   "h": 100
   },
   "tag": {
    "pt": "Um site simples que não perde nenhum inscrito.",

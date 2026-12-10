@@ -5,6 +5,7 @@ import { useT, LangSwitch } from '../i18n.jsx';
 import { caseBySlug } from '../data/cases.js';
 import { obras, ui } from '../data/content.js';
 import Pic from '../components/Pic.jsx';
+import CaseV2 from './CaseV2.jsx';
 
 const B = '1.5px solid #181614';
 const R = '1px solid rgba(24,22,20,.3)';
@@ -86,6 +87,8 @@ export default function CasePage() {
   useLayoutEffect(() => { finishMorph(); }, [slug]);
   useEffect(() => { if (c) document.title = `${obras.rows.find((r) => r.slug === slug)?.name}, Wictor Melo`; }, [c, slug]);
   if (!c) return <Navigate to="/" replace />;
+  // layout novo, em teste: liga por case com "layout": "v2" em cases.js
+  if (c.layout === 'v2') return <CaseV2 key={slug} c={c} />;
   return (
     <div className="case" style={{ maxWidth: 1440, margin: '0 auto', background: '#EEE5D3', color: '#181614' }}>
       <div className="c-top mono case-top" style={{ padding: '40px 64px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>

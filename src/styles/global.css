@@ -45,9 +45,9 @@ a{color:inherit}@media (hover:hover){a:hover{color:#B4271D}}
 .lg-asp{-webkit-mask-image:url(/assets/fcbdbced729e.png);mask-image:url(/assets/fcbdbced729e.png)}
 .lg-musa{-webkit-mask-image:url(/assets/selva-musa-logo.svg);mask-image:url(/assets/selva-musa-logo.svg)}
 .lg-aika{-webkit-mask-image:url(/assets/selva-aika-logo.svg);mask-image:url(/assets/selva-aika-logo.svg)}
-.lg-scaffold{-webkit-mask-image:url(/assets/selva-scaffold-logo.svg);mask-image:url(/assets/selva-scaffold-logo.svg)}
-/* obras da SELVA: os logos das marcas são escuros; no hover o próprio logo ganha a cor da obra */
-@media (hover:hover){.row:hover .lgw .lg:is(.lg-musa,.lg-aika,.lg-scaffold){opacity:1;background-color:var(--c)}.row:hover .lgw:has(.lg-musa,.lg-aika,.lg-scaffold) .lc{opacity:0}}
+.lg-scaffold{-webkit-mask-image:url(/assets/selva-play-logo.svg);mask-image:url(/assets/selva-play-logo.svg)}
+/* Musa e Aiká: o logo da marca já é cinza, então no hover ele só clareia para o cinza da obra (--c) */
+@media (hover:hover){.row:hover .lgw .lg:is(.lg-musa,.lg-aika){opacity:1;background-color:var(--c)}.row:hover .lgw:has(.lg-musa,.lg-aika) .lc{opacity:0}}
 .idx{display:grid;grid-template-columns:56px 1.4fr 1.4fr 1.4fr 150px 80px;gap:20px;align-items:center}
 .idx-row{padding:16px 0;border-top:1.5px solid #181614;text-decoration:none}
 @media (max-width:900px){.idx{grid-template-columns:40px minmax(0,1fr) auto}.idx .hide-m{display:none}.mos{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:180px}.mos>div{grid-column:auto!important;grid-row:auto!important}}
