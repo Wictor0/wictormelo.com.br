@@ -10,7 +10,7 @@
 //   ou com "reduzir movimento", é um carrossel de arrastar com o dedo.
 import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { startMorph } from '../morph.js';
 import { useT, LangSwitch } from '../i18n.jsx';
 import { obras, ui } from '../data/content.js';
@@ -44,13 +44,44 @@ function Bar({ c, t, logoHidden }) {
 }
 
 // Ficha: cartão fixo no canto inferior direito. Fechado, mostra o nome dos
-// itens; aberto, cresce (mola) até mostrar tudo. Fecha com Esc, com o botão
-// ou clicando fora.
-const SPRING = { type: 'spring', stiffness: 380, damping: 34, mass: 0.9 };
+// itens; aberto, cresce (mola) até mostrar tudo, e encolhe do mesmo jeito ao
+// fechar. Largura e altura são medidas e animadas em px nos dois sentidos.
+// Fecha com Esc, com o botão ou clicando fora.
+const SPRING = { type: 'spring', stiffness: 320, damping: 34, mass: 0.9 };
+const OPEN_W = 420;
 function Ficha({ c, t }) {
   const [open, setOpen] = useState(false);
+  const [size, setSize] = useState(null); // { closedW, openW, headH, bodyH, maxH }
   const box = useRef(null);
   const btn = useRef(null);
+  const inner = useRef(null);
+  const ghost = useRef(null); // cópia invisível do texto fechado, só para medir
+  const body = useRef(null);
+  const reduce = useReducedMotion();
+
+  const measure = useCallback(() => {
+    if (!ghost.current || !body.current || !btn.current) return;
+    const vw = window.innerWidth;
+    const gap = vw <= 900 ? 12 : 24;
+    const maxW = vw - gap * 2;
+    const openW = Math.min(OPEN_W, maxW);
+    // largura fechada: texto + respiros + ícone, sem passar da tela
+    const closedW = Math.min(maxW, Math.ceil(ghost.current.offsetWidth) + 18 + 58 + 2);
+    const headH = btn.current.offsetHeight;
+    const bodyH = body.current.scrollHeight;
+    const maxH = Math.round(window.innerHeight * (vw <= 900 ? 0.76 : 0.72));
+    setSize({ closedW, openW, headH, bodyH, maxH: Math.min(maxH, vw <= 900 ? maxH : 640) });
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(body.current);
+    ro.observe(ghost.current); // muda de largura quando a fonte carrega
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, [measure, c]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
@@ -59,57 +90,61 @@ function Ficha({ c, t }) {
     document.addEventListener('pointerdown', onDown);
     return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
   }, [open]);
+
   const keys = c.ficha.filter((r) => r.k).map((r) => t(r.k));
+  const tr = reduce ? { duration: 0 } : SPRING;
+  const target = size
+    ? { width: open ? size.openW : size.closedW, height: open ? Math.min(size.maxH, size.headH + 1 + size.bodyH) : size.headH }
+    : {};
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.aside
-        ref={box}
-        layout
-        className={`c2-fi${open ? ' is-open' : ''}`}
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...SPRING, opacity: { duration: 0.4, delay: 0.5 }, y: { ...SPRING, delay: 0.5 } }}
-        aria-label={t(TXT.ficha)}
+    <motion.aside
+      ref={box}
+      className={`c2-fi${open ? ' is-open' : ''}`}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0, ...target }}
+      transition={{ ...tr, opacity: { duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.5 }, y: { ...tr, delay: reduce ? 0 : 0.5 } }}
+      style={{ visibility: size ? 'visible' : 'hidden' }}
+      aria-label={t(TXT.ficha)}
+    >
+      <button
+        ref={btn}
+        type="button"
+        className="c2-fi-head mono"
+        aria-expanded={open}
+        aria-controls="c2-fi-body"
+        onClick={() => setOpen((o) => !o)}
       >
-        <motion.button
-          ref={btn}
-          layout="position"
-          type="button"
-          className="c2-fi-head mono"
-          aria-expanded={open}
-          aria-controls="c2-fi-body"
-          onClick={() => setOpen((o) => !o)}
-        >
+        <span className="c2-fi-ghost" ref={ghost} aria-hidden="true">
+          {t(TXT.ficha)}{keys.length > 0 && <span style={{ marginLeft: 14 }}>{keys.join(' · ')}</span>}
+        </span>
+        <span className="c2-fi-inner" ref={inner}>
           <span className="c2-fi-title">{t(TXT.ficha)}</span>
-          {!open && keys.length > 0 && <span className="c2-fi-keys">{keys.join(' · ')}</span>}
-          <span className="c2-fi-ico" aria-hidden="true"><motion.span animate={{ rotate: open ? 45 : 0 }} transition={SPRING}>+</motion.span></span>
-        </motion.button>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              id="c2-fi-body"
-              key="body"
-              className="c2-fi-body mono"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { duration: 0.2, delay: 0.08 } }}
-              exit={{ opacity: 0, transition: { duration: 0.08 } }}
-            >
-              {c.ficha.map((r, i) => (
-                <motion.div
-                  key={i}
-                  className="c2-f"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0, transition: { ...SPRING, delay: 0.1 + i * 0.04 } }}
-                >
-                  {r.k && <span className="c2-k">{t(r.k)}</span>}
-                  <span dangerouslySetInnerHTML={{ __html: t(r.v) }} />
-                </motion.div>
-              ))}
-            </motion.div>
+          {keys.length > 0 && (
+            <motion.span className="c2-fi-keys" animate={{ opacity: open ? 0 : 0.6 }} transition={{ duration: reduce ? 0 : 0.18 }}>
+              {keys.join(' · ')}
+            </motion.span>
           )}
-        </AnimatePresence>
-      </motion.aside>
-    </MotionConfig>
+        </span>
+        <span className="c2-fi-ico" aria-hidden="true"><motion.span className="c2-fi-plus" animate={{ rotate: open ? 45 : 0 }} transition={tr} /></span>
+      </button>
+      <motion.div
+        id="c2-fi-body"
+        ref={body}
+        className="c2-fi-body mono"
+        style={{ width: size?.openW, maxHeight: size ? size.maxH - size.headH - 1 : undefined }}
+        animate={{ opacity: open ? 1 : 0 }}
+        transition={{ duration: reduce ? 0 : open ? 0.25 : 0.12, delay: open && !reduce ? 0.1 : 0 }}
+        inert={open ? undefined : ''}
+        aria-hidden={!open}
+      >
+        {c.ficha.map((r, i) => (
+          <div key={i} className="c2-f">
+            {r.k && <span className="c2-k">{t(r.k)}</span>}
+            <span dangerouslySetInnerHTML={{ __html: t(r.v) }} />
+          </div>
+        ))}
+      </motion.div>
+    </motion.aside>
   );
 }
 
