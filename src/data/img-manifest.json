@@ -193,6 +193,56 @@
    2400
   ]
  },
+ "/assets/agora-presenca.jpg": {
+  "w": 2400,
+  "h": 1160,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/agora-resultado.jpg": {
+  "w": 2400,
+  "h": 914,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/agora-solucao.jpg": {
+  "w": 2400,
+  "h": 1257,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/agora-telas.jpg": {
+  "w": 2400,
+  "h": 2058,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/agora-visual.jpg": {
+  "w": 2400,
+  "h": 1369,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "/assets/ca971a599154.jpg": {
   "w": 825,
   "h": 1100,
@@ -213,6 +263,36 @@
  "/assets/ce4bf20c6db6.jpg": {
   "w": 2400,
   "h": 1350,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/copiba-capipoint.jpg": {
+  "w": 2400,
+  "h": 1798,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/copiba-grupos.jpg": {
+  "w": 2400,
+  "h": 1798,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/copiba-solucao.jpg": {
+  "w": 2400,
+  "h": 1112,
   "ws": [
    480,
    960,
@@ -248,6 +328,16 @@
    900
   ]
  },
+ "/assets/econecta-app.jpg": {
+  "w": 2400,
+  "h": 1081,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "/assets/econecta-capa.jpg": {
   "w": 2400,
   "h": 1257,
@@ -258,9 +348,29 @@
    2400
   ]
  },
+ "/assets/econecta-resultado.jpg": {
+  "w": 2400,
+  "h": 914,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "/assets/econecta-solucao.jpg": {
   "w": 2400,
   "h": 1257,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/econecta-telas.jpg": {
+  "w": 2400,
+  "h": 1152,
   "ws": [
    480,
    960,
@@ -357,9 +467,79 @@
    1200
   ]
  },
+ "/assets/munganga-login.jpg": {
+  "w": 2400,
+  "h": 1160,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/munganga-mockup.jpg": {
+  "w": 2400,
+  "h": 985,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/munganga-resultado.jpg": {
+  "w": 2400,
+  "h": 803,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
  "/assets/nivelo-capa.jpg": {
   "w": 2400,
   "h": 1233,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/nivelo-problema.jpg": {
+  "w": 2400,
+  "h": 1305,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/nivelo-telas.jpg": {
+  "w": 2400,
+  "h": 1378,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/nivelo-validacao.jpg": {
+  "w": 2400,
+  "h": 1350,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/nivelo-visual.jpg": {
+  "w": 2400,
+  "h": 1262,
   "ws": [
    480,
    960,
@@ -388,6 +568,16 @@
   ]
  },
  "/assets/selva-aika-2.jpg": {
+  "w": 2200,
+  "h": 1222,
+  "ws": [
+   480,
+   960,
+   1600,
+   2200
+  ]
+ },
+ "/assets/selva-aika-vela.jpg": {
   "w": 2200,
   "h": 1222,
   "ws": [
@@ -427,6 +617,16 @@
    2200
   ]
  },
+ "/assets/selva-musa-tecnologia.jpg": {
+  "w": 2200,
+  "h": 1222,
+  "ws": [
+   480,
+   960,
+   1600,
+   2200
+  ]
+ },
  "/assets/selva-scaffold-1.jpg": {
   "w": 2200,
   "h": 1222,
@@ -445,6 +645,56 @@
    960,
    1600,
    2200
+  ]
+ },
+ "/assets/selva-scaffold-jornada.jpg": {
+  "w": 2200,
+  "h": 1222,
+  "ws": [
+   480,
+   960,
+   1600,
+   2200
+  ]
+ },
+ "/assets/selva-scaffold-trilha.jpg": {
+  "w": 2200,
+  "h": 1222,
+  "ws": [
+   480,
+   960,
+   1600,
+   2200
+  ]
+ },
+ "/assets/skill-login.jpg": {
+  "w": 2400,
+  "h": 1257,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/skill-plataforma.jpg": {
+  "w": 2400,
+  "h": 1997,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
+  ]
+ },
+ "/assets/skill-solucao.jpg": {
+  "w": 2400,
+  "h": 1257,
+  "ws": [
+   480,
+   960,
+   1600,
+   2400
   ]
  },
  "/g/g-01.jpg": {

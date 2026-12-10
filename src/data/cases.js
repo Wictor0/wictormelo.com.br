@@ -294,10 +294,45 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
+      "src": "/assets/agora-solucao.jpg",
+      "alt": {
+       "pt": "Ágora, a solução no notebook",
+       "en": "Ágora, the solution on a laptop"
+      }
+     },
+     {
       "src": "/assets/4c252f4c9d59.jpg",
       "alt": {
        "pt": "Ágora, protótipo da landing page",
        "en": "Ágora, landing page prototype"
+      }
+     },
+     {
+      "src": "/assets/agora-telas.jpg",
+      "alt": {
+       "pt": "Ágora, telas da plataforma: início, perfil e bate-papo",
+       "en": "Ágora, platform screens: home, profile and chat"
+      }
+     },
+     {
+      "src": "/assets/agora-presenca.jpg",
+      "alt": {
+       "pt": "Ágora, presença digital no Instagram",
+       "en": "Ágora, Instagram presence"
+      }
+     },
+     {
+      "src": "/assets/agora-visual.jpg",
+      "alt": {
+       "pt": "Ágora, tipografia, cores e logotipo",
+       "en": "Ágora, type, colors and logo"
+      }
+     },
+     {
+      "src": "/assets/agora-resultado.jpg",
+      "alt": {
+       "pt": "Ágora, vencedores do Hackathon Hedera Hello Future 2024",
+       "en": "Ágora, winners of the Hedera Hello Future Hackathon 2024"
       }
      }
     ]
@@ -466,10 +501,24 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
+      "src": "/assets/munganga-mockup.jpg",
+      "alt": {
+       "pt": "Munganga, site no notebook",
+       "en": "Munganga, website on a laptop"
+      }
+     },
+     {
       "src": "/assets/e465ca43ad92.jpg",
       "alt": {
        "pt": "Munganga, protótipo da landing page",
        "en": "Munganga, landing page prototype"
+      }
+     },
+     {
+      "src": "/assets/munganga-login.jpg",
+      "alt": {
+       "pt": "Munganga, telas de login e cadastro",
+       "en": "Munganga, sign-in and sign-up screens"
       }
      }
     ]
@@ -493,6 +542,13 @@ export const cases = [
       "alt": {
        "pt": "Munganga, posts para redes sociais",
        "en": "Munganga, social media posts"
+      }
+     },
+     {
+      "src": "/assets/munganga-resultado.jpg",
+      "alt": {
+       "pt": "Munganga, apresentação para a prefeitura no REC’n’Play",
+       "en": "Munganga, presentation to the city at REC’n’Play"
       }
      }
     ]
@@ -608,10 +664,31 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
+      "src": "/assets/copiba-solucao.jpg",
+      "alt": {
+       "pt": "Copiba, a solução no celular",
+       "en": "Copiba, the solution on a phone"
+      }
+     },
+     {
       "src": "/assets/a016a55650d5.jpg",
       "alt": {
        "pt": "Copiba, protótipo do app",
        "en": "Copiba, app prototype"
+      }
+     },
+     {
+      "src": "/assets/copiba-capipoint.jpg",
+      "alt": {
+       "pt": "Copiba, check-in no CapiPoint com QR Code",
+       "en": "Copiba, CapiPoint check-in with a QR code"
+      }
+     },
+     {
+      "src": "/assets/copiba-grupos.jpg",
+      "alt": {
+       "pt": "Copiba, grupos e competição",
+       "en": "Copiba, groups and competition"
       }
      }
     ]
@@ -766,6 +843,27 @@ export const cases = [
        "pt": "EConecta, apresentação",
        "en": "EConecta, presentation"
       }
+     },
+     {
+      "src": "/assets/econecta-app.jpg",
+      "alt": {
+       "pt": "EConecta, telas do app",
+       "en": "EConecta, app screens"
+      }
+     },
+     {
+      "src": "/assets/econecta-telas.jpg",
+      "alt": {
+       "pt": "EConecta, mapa, campanhas e impacto",
+       "en": "EConecta, map, campaigns and impact"
+      }
+     },
+     {
+      "src": "/assets/econecta-resultado.jpg",
+      "alt": {
+       "pt": "EConecta, 4º lugar na Campus Party Goiás 2024",
+       "en": "EConecta, 4th place at Campus Party Goiás 2024"
+      }
      }
     ]
    },
@@ -891,10 +989,31 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
+      "src": "/assets/skill-solucao.jpg",
+      "alt": {
+       "pt": "Skill Sphere, a solução",
+       "en": "Skill Sphere, the solution"
+      }
+     },
+     {
       "src": "/assets/0d57c6993698.jpg",
       "alt": {
        "pt": "Skill Sphere, plataforma no notebook",
        "en": "Skill Sphere, platform on a laptop"
+      }
+     },
+     {
+      "src": "/assets/skill-login.jpg",
+      "alt": {
+       "pt": "Skill Sphere, login e cadastro",
+       "en": "Skill Sphere, sign-in and sign-up"
+      }
+     },
+     {
+      "src": "/assets/skill-plataforma.jpg",
+      "alt": {
+       "pt": "Skill Sphere, eventos, carteira e certificados",
+       "en": "Skill Sphere, events, wallet and certificates"
       }
      }
     ]
@@ -1002,10 +1121,38 @@ export const cases = [
     "t": "images",
     "imgs": [
      {
+      "src": "/assets/nivelo-problema.jpg",
+      "alt": {
+       "pt": "Nivelo, o problema",
+       "en": "Nivelo, the problem"
+      }
+     },
+     {
       "src": "/assets/90ff9e9f007a.jpg",
       "alt": {
        "pt": "Nivelo, protótipo do app",
        "en": "Nivelo, app prototype"
+      }
+     },
+     {
+      "src": "/assets/nivelo-telas.jpg",
+      "alt": {
+       "pt": "Nivelo, painel do professor",
+       "en": "Nivelo, teacher dashboard"
+      }
+     },
+     {
+      "src": "/assets/nivelo-validacao.jpg",
+      "alt": {
+       "pt": "Nivelo, validação com 11 professores",
+       "en": "Nivelo, validation with 11 teachers"
+      }
+     },
+     {
+      "src": "/assets/nivelo-visual.jpg",
+      "alt": {
+       "pt": "Nivelo, tipografia, cores e logotipo",
+       "en": "Nivelo, type, colors and logo"
       }
      }
     ]
@@ -1690,6 +1837,13 @@ export const cases = [
        "pt": "Musa, etapas da plataforma",
        "en": "Musa, platform steps"
       }
+     },
+     {
+      "src": "/assets/selva-musa-tecnologia.jpg",
+      "alt": {
+       "pt": "Musa, página do Portal Musa",
+       "en": "Musa, Portal Musa page"
+      }
      }
     ]
    },
@@ -1818,6 +1972,13 @@ export const cases = [
       "alt": {
        "pt": "Aiká Body & Soul, vitrine de kits",
        "en": "Aiká Body & Soul, product kits"
+      }
+     },
+     {
+      "src": "/assets/selva-aika-vela.jpg",
+      "alt": {
+       "pt": "Aiká Body & Soul, página da vela Birthday Cake",
+       "en": "Aiká Body & Soul, Birthday Cake candle product page"
       }
      }
     ]
@@ -1957,6 +2118,20 @@ export const cases = [
       "alt": {
        "pt": "Scaffold Play, página Play",
        "en": "Scaffold Play, Play page"
+      }
+     },
+     {
+      "src": "/assets/selva-scaffold-trilha.jpg",
+      "alt": {
+       "pt": "Scaffold Play, página da trilha IA Aplicada",
+       "en": "Scaffold Play, the Applied AI track page"
+      }
+     },
+     {
+      "src": "/assets/selva-scaffold-jornada.jpg",
+      "alt": {
+       "pt": "Scaffold Play, jornada da trilha em módulos",
+       "en": "Scaffold Play, the track journey in modules"
       }
      }
     ]

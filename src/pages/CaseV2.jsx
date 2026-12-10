@@ -1,8 +1,8 @@
 // Página de case, versão 2 (em teste no Recria).
 //
 // - Barra fixa no topo: voltar, o logo pequeno (aparece quando o grande sai da
-//   tela), o número da obra e "Ficha ↓", que abre a ficha por cima da página e
-//   a acompanha enquanto a pessoa rola.
+//   tela) e o número da obra.
+// - Ficha: cartão fixo no canto inferior direito que se abre com animação.
 // - A capa cresce de cartão com margem até ocupar a largura toda. A imagem fica
 //   sempre inteira: muda o tamanho, nunca o recorte.
 // - Todas as imagens do case viram uma galeria. No computador ela fica presa na
@@ -10,6 +10,7 @@
 //   ou com "reduzir movimento", é um carrossel de arrastar com o dedo.
 import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { startMorph } from '../morph.js';
 import { useT, LangSwitch } from '../i18n.jsx';
 import { obras, ui } from '../data/content.js';
@@ -23,17 +24,10 @@ const TXT = {
 };
 
 function Bar({ c, t, logoHidden }) {
-  const [open, setOpen] = useState(false);
   const row = obras.rows.find((r) => r.slug === c.slug);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
   const first = c.ficha.find((r) => r.k);
   return (
-    <div className={`c2-bar${open ? ' is-open' : ''}`}>
+    <div className="c2-bar">
       <div className="c2-bar-row mono">
         <Link className="lnk c2-back" to="/" state={{ to: 'obras' }}>{t(ui.back)}</Link>
         <span className={`c2-mini${logoHidden ? ' is-on' : ''}`} aria-hidden={!logoHidden}>
@@ -43,20 +37,79 @@ function Bar({ c, t, logoHidden }) {
         {first && <span className="c2-peek" dangerouslySetInnerHTML={{ __html: t(first.v) }} />}
         <span className="c2-right">
           <LangSwitch />
-          <button type="button" className="c2-toggle" aria-expanded={open} aria-controls="c2-ficha" onClick={() => setOpen((o) => !o)}>
-            {open ? `${t(TXT.close)} ↑` : `${t(TXT.ficha)} ↓`}
-          </button>
         </span>
       </div>
-      <div id="c2-ficha" className="c2-ficha mono" hidden={!open}>
-        {c.ficha.map((r, i) => (
-          <div key={i} className="c2-f">
-            {r.k && <span className="c2-k">{t(r.k)}</span>}
-            <span dangerouslySetInnerHTML={{ __html: t(r.v) }} />
-          </div>
-        ))}
-      </div>
     </div>
+  );
+}
+
+// Ficha: cartão fixo no canto inferior direito. Fechado, mostra o nome dos
+// itens; aberto, cresce (mola) até mostrar tudo. Fecha com Esc, com o botão
+// ou clicando fora.
+const SPRING = { type: 'spring', stiffness: 380, damping: 34, mass: 0.9 };
+function Ficha({ c, t }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const btn = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
+    const onDown = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [open]);
+  const keys = c.ficha.filter((r) => r.k).map((r) => t(r.k));
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.aside
+        ref={box}
+        layout
+        className={`c2-fi${open ? ' is-open' : ''}`}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...SPRING, opacity: { duration: 0.4, delay: 0.5 }, y: { ...SPRING, delay: 0.5 } }}
+        aria-label={t(TXT.ficha)}
+      >
+        <motion.button
+          ref={btn}
+          layout="position"
+          type="button"
+          className="c2-fi-head mono"
+          aria-expanded={open}
+          aria-controls="c2-fi-body"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="c2-fi-title">{t(TXT.ficha)}</span>
+          {!open && keys.length > 0 && <span className="c2-fi-keys">{keys.join(' · ')}</span>}
+          <span className="c2-fi-ico" aria-hidden="true"><motion.span animate={{ rotate: open ? 45 : 0 }} transition={SPRING}>+</motion.span></span>
+        </motion.button>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              id="c2-fi-body"
+              key="body"
+              className="c2-fi-body mono"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.2, delay: 0.08 } }}
+              exit={{ opacity: 0, transition: { duration: 0.08 } }}
+            >
+              {c.ficha.map((r, i) => (
+                <motion.div
+                  key={i}
+                  className="c2-f"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0, transition: { ...SPRING, delay: 0.1 + i * 0.04 } }}
+                >
+                  {r.k && <span className="c2-k">{t(r.k)}</span>}
+                  <span dangerouslySetInnerHTML={{ __html: t(r.v) }} />
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.aside>
+    </MotionConfig>
   );
 }
 
@@ -255,6 +308,7 @@ export default function CaseV2({ c }) {
       {rest.map((b, k) => <List key={k} b={b} t={t} />)}
       {notes.map((b, k) => <p key={k} className="mono c-note c2-note" dangerouslySetInnerHTML={{ __html: t(b.html) }} />)}
       {next && <Next slug={next.slug} t={t} />}
+      <Ficha c={c} t={t} />
     </div>
   );
 }
