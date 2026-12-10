@@ -2,7 +2,7 @@
 //
 // - Barra fixa no topo: voltar, o logo pequeno (aparece quando o grande sai da
 //   tela) e o número da obra.
-// - Ficha: cartão fixo no canto inferior direito que se abre com animação.
+// - Ficha: cartão fixo no canto inferior esquerdo que se abre com animação.
 // - A capa cresce de cartão com margem até ocupar a largura toda. A imagem fica
 //   sempre inteira: muda o tamanho, nunca o recorte.
 // - Todas as imagens do case viram uma galeria. No computador ela fica presa na
@@ -43,7 +43,7 @@ function Bar({ c, t, logoHidden }) {
   );
 }
 
-// Ficha: cartão fixo no canto inferior direito. Fechado, mostra o nome dos
+// Ficha: cartão fixo no canto inferior esquerdo. Fechado, mostra o nome dos
 // itens; aberto, cresce (mola) até mostrar tudo, e encolhe do mesmo jeito ao
 // fechar. Largura e altura são medidas e animadas em px nos dois sentidos.
 // Fecha com Esc, com o botão ou clicando fora.

@@ -12,8 +12,8 @@
 .c2-num{opacity:.6;white-space:nowrap}
 .c2-peek{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.55}
 .c2-right{margin-left:auto;display:flex;align-items:center;gap:22px;flex:none}
-/* ficha: cartão fixo no canto inferior direito, abre com mola (CaseV2 → Ficha) */
-.c2-fi{position:fixed;right:24px;bottom:24px;z-index:70;height:52px;background:#181614;color:#EEE5D3;box-shadow:0 22px 40px -22px rgba(24,22,20,.7);overflow:hidden;will-change:width,height}
+/* ficha: cartão fixo no canto inferior esquerdo, abre com mola (CaseV2 → Ficha) */
+.c2-fi{position:fixed;left:24px;bottom:24px;z-index:70;height:52px;background:#181614;color:#EEE5D3;box-shadow:0 22px 40px -22px rgba(24,22,20,.7);overflow:hidden;will-change:width,height}
 .c2-fi-head{position:relative;display:block;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:inherit;text-transform:inherit;text-align:left;padding:0 58px 0 18px;height:52px;cursor:pointer;white-space:nowrap}
 .c2-fi-inner{display:inline-flex;align-items:center;gap:14px;height:100%;max-width:100%;overflow:hidden}
 .c2-fi-title{flex:none}
@@ -83,7 +83,7 @@
 .c2-mini{flex:0 1 auto;min-width:0}
 .c2-mini img{max-width:min(72px,18vw);max-height:18px;height:auto!important;object-fit:contain}
 .c2-right{gap:14px}
-.c2-fi{right:12px;bottom:12px}
+.c2-fi{left:12px;bottom:12px}
 .c2-head{padding-top:28px}
 .c2-head .c-logo{height:64px!important;max-width:100%}
 .c2-head .c-tag{font-size:22px!important}
