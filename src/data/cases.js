@@ -1745,6 +1745,16 @@ export const cases = [
    },
    {
     "k": {
+     "pt": "Direção de criação",
+     "en": "Creative direction"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gui-felberg\" target=\"_blank\" rel=\"noopener\">Gui Felberg ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gui-felberg\" target=\"_blank\" rel=\"noopener\">Gui Felberg ↗</a>"
+    }
+   },
+   {
+    "k": {
      "pt": "Design",
      "en": "Design"
     },
@@ -1801,8 +1811,8 @@ export const cases = [
      "en": "What I did"
     },
     "html": {
-     "pt": "O design é do Rafael Affonso, e eu fiz o desenvolvimento no Webflow. As entradas de seção, as animações, a interação com o mouse e as curvas e linhas foram pensadas para dar a sensação de futuro, sempre de olho no peso da página.",
-     "en": "The design is by Rafael Affonso, and I built it in Webflow. Section reveals, animations, mouse interaction and the curves and lines were made to feel like the future, always keeping an eye on page weight."
+     "pt": "O design é do Rafael Affonso, com direção de criação do Gui Felberg, e eu fiz o desenvolvimento no Webflow. As entradas de seção, as animações, a interação com o mouse e as curvas e linhas foram pensadas para dar a sensação de futuro, sempre de olho no peso da página.",
+     "en": "The design is by Rafael Affonso, with creative direction by Gui Felberg, and I built it in Webflow. Section reveals, animations, mouse interaction and the curves and lines were made to feel like the future, always keeping an eye on page weight."
     }
    },
    {
@@ -1850,8 +1860,8 @@ export const cases = [
    {
     "t": "note",
     "html": {
-     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
-     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. Design, direção e conteúdo são de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. Design, direction and copy are by the people credited above; the development is mine."
     }
    },
    {
@@ -1893,12 +1903,32 @@ export const cases = [
    },
    {
     "k": {
+     "pt": "Direção de arte",
+     "en": "Art direction"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>"
+    }
+   },
+   {
+    "k": {
      "pt": "Design",
      "en": "Design"
     },
     "v": {
      "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>",
      "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Conteúdo",
+     "en": "Copy"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>"
     }
    },
    {
@@ -1949,8 +1979,8 @@ export const cases = [
      "en": "What I did"
     },
     "html": {
-     "pt": "O design é da Gihany Aiub, e eu desenvolvi a loja na Shopify, fluida, elegante e mais interativa, com foco na compra.",
-     "en": "The design is by Gihany Aiub, and I built the store in Shopify, fluid, elegant and more interactive, focused on purchase."
+     "pt": "O design é da Gihany Aiub, com direção de arte do Rafael Affonso e textos da Elizabeth Andrade, e eu desenvolvi a loja na Shopify, fluida, elegante e mais interativa, com foco na compra.",
+     "en": "The design is by Gihany Aiub, with art direction by Rafael Affonso and copy by Elizabeth Andrade, and I built the store in Shopify, fluid, elegant and more interactive, focused on purchase."
     }
    },
    {
@@ -1986,8 +2016,8 @@ export const cases = [
    {
     "t": "note",
     "html": {
-     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
-     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. Design, direção e conteúdo são de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. Design, direction and copy are by the people credited above; the development is mine."
     }
    },
    {
@@ -2035,6 +2065,16 @@ export const cases = [
     "v": {
      "pt": "WordPress · Gutenberg · n8n",
      "en": "WordPress · Gutenberg · n8n"
+    }
+   },
+   {
+    "k": {
+     "pt": "Direção de criação",
+     "en": "Creative direction"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gui-felberg\" target=\"_blank\" rel=\"noopener\">Gui Felberg ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gui-felberg\" target=\"_blank\" rel=\"noopener\">Gui Felberg ↗</a>"
     }
    },
    {
@@ -2095,8 +2135,8 @@ export const cases = [
      "en": "What I did"
     },
     "html": {
-     "pt": "O design é do Rafael Affonso. Eu desenvolvi o site em WordPress puro, no Gutenberg, sem page builder, e liguei os formulários à automação no n8n, que foi o maior desafio do projeto.",
-     "en": "The design is by Rafael Affonso. I built the site in plain WordPress, with Gutenberg and no page builder, and connected the forms to the n8n automation, which was the hardest part of the project."
+     "pt": "O design é do Rafael Affonso, com direção de criação do Gui Felberg. Eu desenvolvi o site em WordPress puro, no Gutenberg, sem page builder, e liguei os formulários à automação no n8n, que foi o maior desafio do projeto.",
+     "en": "The design is by Rafael Affonso, with creative direction by Gui Felberg. I built the site in plain WordPress, with Gutenberg and no page builder, and connected the forms to the n8n automation, which was the hardest part of the project."
     }
    },
    {
@@ -2139,8 +2179,8 @@ export const cases = [
    {
     "t": "note",
     "html": {
-     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. O design é de quem está creditado na ficha; o desenvolvimento é meu.",
-     "en": "Project made at SELVA Agency, shown here with the agency's permission. The design is by the person credited above; the development is mine."
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. Design, direção e conteúdo são de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. Design, direction and copy are by the people credited above; the development is mine."
     }
    },
    {
