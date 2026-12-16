@@ -78,16 +78,16 @@ a{color:inherit}@media (hover:hover){a:hover{color:#B4271D}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{animation:spin 90s linear infinite;transform-origin:50% 50%}
 /* Revelar com a rolagem. Preso à rolagem (animation-timeline), não dispara uma vez só.
-   Texto entra em foco (blur); fotos se descobrem por recorte, de baixo para cima,
-   com um leve zoom de dentro; as faixas do mapa e a ficha do Contato se desenham
+   Texto entra em foco (blur); fotos aparecem direto, sem animação de entrada;
+   as faixas do mapa e a ficha do Contato se desenham
    da esquerda para a direita. Sem suporte ou com "reduzir movimento", tudo aparece direto.
    O blur fica só no texto: desfocar fotos grandes durante a rolagem pesa no celular. */
 @supports (animation-timeline: view()){
 @media (prefers-reduced-motion: no-preference){
 .rv,
 :is(#sobre,#obras,#oficio,#trajeto,#contato) :is(.h2,.label):not(.rv *){animation:rv-blur linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
-.rv:is(.album,.mos-cell,.c-cover,img,.ofi),#contato .split .rv{animation-name:rv-clip;animation-range:entry 0% cover 38%}
-:is(.album,.mos-cell,.c-cover,#contato .split .rv) img.ph{animation:rv-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+/* fotos e o painel de azulejos aparecem direto, sem animação de entrada */
+.rv:is(.album,.mos-cell,.c-cover,img,.ofi),#contato .split .rv{animation:none}
 /* mapas: o desenho se traça (cada curva tem pathLength 1); o texto ao lado entra em foco */
 .rv.strip,#contato .rv.mstack{animation:none;view-timeline-name:--trace}
 .rv.strip .strip-info,#contato .rv.mstack>.mono{animation:rv-blur linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
@@ -97,9 +97,7 @@ a{color:inherit}@media (hover:hover){a:hover{color:#B4271D}}
 /* dentro dos cases nada se revela pela metade: o leitor precisa ver cada imagem e texto inteiros */
 .case .rv,.case .rv img.ph{animation:none!important}
 @keyframes rv-blur{from{opacity:0;filter:blur(var(--rv-blur,10px));transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
-@keyframes rv-clip{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rv-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes rv-zoom{from{transform:scale(1.14)}to{transform:none}}
 @media (max-width:900px){:root{--rv-blur:6px}}
 @media (max-width:900px){
 .mstack{grid-template-columns:minmax(0,1fr)!important;height:auto!important}

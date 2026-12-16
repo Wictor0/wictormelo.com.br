@@ -1,7 +1,7 @@
 /* Página de case, versão 2 (CaseV2.jsx) */
 .c2{max-width:1440px;margin:0 auto;background:#EEE5D3;color:#181614;--pad:64px;--bar:56px}
 
-/* barra fixa + ficha que abre por cima e acompanha a rolagem */
+/* barra fixa; a ficha técnica abre logo abaixo e acompanha a rolagem */
 .c2-bar{position:sticky;top:0;z-index:60;background:rgba(238,229,211,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1.5px solid transparent;transition:border-color .3s}
 .c2-bar.is-open,.c2-bar:has(.c2-mini.is-on){border-bottom-color:#181614}
 .c2-bar-row{height:var(--bar);padding:0 var(--pad);display:flex;align-items:center;gap:24px;font-size:11px}
@@ -12,25 +12,24 @@
 .c2-num{opacity:.6;white-space:nowrap}
 .c2-peek{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.55}
 .c2-right{margin-left:auto;display:flex;align-items:center;gap:22px;flex:none}
-/* ficha: cartão fixo no canto inferior esquerdo, abre com mola (CaseV2 → Ficha) */
-.c2-fi{position:fixed;left:24px;bottom:24px;z-index:70;height:52px;background:#181614;color:#EEE5D3;box-shadow:0 22px 40px -22px rgba(24,22,20,.7);overflow:hidden;will-change:width,height}
-.c2-fi-head{position:relative;display:block;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:inherit;text-transform:inherit;text-align:left;padding:0 58px 0 18px;height:52px;cursor:pointer;white-space:nowrap}
-.c2-fi-inner{display:inline-flex;align-items:center;gap:14px;height:100%;max-width:100%;overflow:hidden}
-.c2-fi-title{flex:none}
-.c2-fi-ghost{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap}
-.c2-fi-keys{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* + desenhado com duas barras: sempre no centro exato da caixa */
-.c2-fi-ico{position:absolute;right:14px;top:50%;width:26px;height:26px;margin-top:-13px;border:1.5px solid currentColor;box-sizing:border-box}
-.c2-fi-plus{position:absolute;inset:0}
-.c2-fi-plus::before,.c2-fi-plus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-.c2-fi-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
-@media (hover:hover){.c2-fi-head:hover .c2-fi-ico{background:#EEE5D3;color:#181614}}
-.c2-fi-head:focus-visible{outline:2px solid #B4271D;outline-offset:-4px}
-.c2-fi-body{border-top:1px solid rgba(238,229,211,.2);overflow:auto;font-size:11px;line-height:1.6;overscroll-behavior:contain}
-.c2-f{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px}
-.c2-f+.c2-f{border-top:1px solid rgba(238,229,211,.16)}
+/* ficha técnica: botão escuro na barra + painel que desce (CaseV2 → Bar) */
+.c2-fbtn{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 6px 0 14px;background:#181614;color:#EEE5D3;border:1.5px solid #181614;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.c2-fbtn-n{opacity:.5}
+.c2-fbtn-ico{position:relative;width:24px;height:24px;border-left:1px solid rgba(238,229,211,.3)}
+.c2-fbtn-plus{position:absolute;inset:0}
+.c2-fbtn-plus::before,.c2-fbtn-plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.c2-fbtn-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+@media (hover:hover){.c2-fbtn:hover{background:#B4271D;border-color:#B4271D}}
+.c2-bar.is-open .c2-fbtn{background:#B4271D;border-color:#B4271D}
+.c2-fbtn:focus-visible{outline:2px solid #B4271D;outline-offset:2px}
+.c2-ficha{position:absolute;left:0;right:0;top:100%;background:#181614;color:#EEE5D3;overflow:hidden;box-shadow:0 24px 40px -24px rgba(24,22,20,.6)}
+.c2-ficha-in{padding:6px var(--pad) 10px;font-size:11px;line-height:1.6;max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+/* divisórias só entre colunas e entre fileiras: a grade sobra 1px para fora e o painel corta */
+.c2-ficha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:-1px 0 0 -21px;clip-path:inset(1px 0 0 21px)}
+.c2-ficha .c2-f{padding:18px 20px 20px;border-left:1px solid rgba(238,229,211,.16);border-top:1px solid rgba(238,229,211,.16)}
+.c2-f{display:flex;flex-direction:column;gap:4px}
 .c2-k{opacity:.55}
-.c2-fi .lnk{min-height:0;color:inherit}
+.c2-ficha .lnk{min-height:0;color:inherit}
 
 /* abertura */
 .c2-head{padding:64px var(--pad) 0}
@@ -39,12 +38,6 @@
 .c2-cover-wrap{margin-top:56px}
 .c2-cover{overflow:hidden;width:100%}
 .c2-cover .ph{display:block;width:100%;height:100%;object-fit:cover}
-@supports (animation-timeline: view()){
-@media (prefers-reduced-motion: no-preference) and (min-width:901px){
-.c2-cover{animation:c2-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%;transform-origin:50% 0}
-}
-}
-@keyframes c2-grow{from{transform:scale(.86)}to{transform:none}}
 
 /* textos */
 .c2-sec{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;padding:72px var(--pad)}
@@ -74,7 +67,7 @@
 .c2-single img{display:block;width:100%;height:auto;border:1.5px solid #181614}
 .c2-single figcaption{padding-top:14px;font-size:11px;opacity:.55}
 .c2-note{margin:24px var(--pad) 0;font-size:10px;opacity:.55}
-.c2-next{padding:60px var(--pad) 120px}
+.c2-next{padding:60px var(--pad) 80px}
 
 @media (max-width:900px){
 .c2{--pad:20px;--bar:52px}
@@ -83,7 +76,10 @@
 .c2-mini{flex:0 1 auto;min-width:0}
 .c2-mini img{max-width:min(72px,18vw);max-height:18px;height:auto!important;object-fit:contain}
 .c2-right{gap:14px}
-.c2-fi{left:12px;bottom:12px}
+.c2-fbtn-n{display:none}
+.c2-ficha-in{padding:0 var(--pad);max-height:calc(100dvh - var(--bar) - 24px)}
+.c2-ficha-grid{grid-template-columns:minmax(0,1fr);margin:-1px 0 0;clip-path:inset(1px 0 0 0)}
+.c2-ficha .c2-f{padding:16px 0;border-left:0}
 .c2-head{padding-top:28px}
 .c2-head .c-logo{height:64px!important;max-width:100%}
 .c2-head .c-tag{font-size:22px!important}
