@@ -13,6 +13,7 @@ import { startMorph } from '../morph.js';
 import { useT, LangSwitch } from '../i18n.jsx';
 import { obras, sobre, ui } from '../data/content.js';
 import Pic from '../components/Pic.jsx';
+import manifest from '../data/img-manifest.json';
 import './case2.css';
 
 const TXT = {
@@ -26,6 +27,12 @@ const TXT = {
 // depois que a ficha da abertura sai da tela, e desce como um painel logo abaixo da barra; acompanha a rolagem. Abre e fecha
 // com a mesma animação (altura 0 ↔ conteúdo). Fecha com Esc, no botão ou
 // clicando fora.
+// proporção real da imagem, pelo manifesto
+function arOf(src) {
+  const m = manifest[src];
+  return m ? `${m.w} / ${m.h}` : '16 / 9';
+}
+
 const EASE = [0.22, 1, 0.36, 1];
 // barra de leitura (blog-5): fio vermelho embaixo da barra, acompanha a rolagem
 function Progress() {
@@ -184,7 +191,7 @@ export default function CaseV2({ c }) {
       </div>
 
       {cover && (
-        <div className="c2-hero" data-morph="cover" style={{ background: cover.bg }}>
+        <div className="c2-hero" data-morph="cover" style={{ background: cover.bg, aspectRatio: manifest[cover.src] ? arOf(cover.src) : (cover.ar || '16 / 9') }}>
           <Pic className="ph" src={cover.src} sizes="100vw" alt={t(cover.alt)} />
         </div>
       )}

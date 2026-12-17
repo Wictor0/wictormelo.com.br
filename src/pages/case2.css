@@ -209,3 +209,7 @@
 .c2-gal.is-one .c2-slide{opacity:1}
 @media (hover:hover){.c2-slide:not(.is-on):hover{opacity:.7}}
 @media (max-width:900px){.c2-gal{--sw:86vw}.c2-track{gap:12px}.c2-slide{aspect-ratio:16/10}}
+
+/* capa sem corte: a proporção vem da própria imagem */
+.c2-hero{aspect-ratio:auto;max-height:none}
+@media (max-width:900px){.c2-hero{aspect-ratio:auto}}
