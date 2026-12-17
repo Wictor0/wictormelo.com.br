@@ -1,233 +1,107 @@
-// Página de case, versão 2 (em teste no Recria).
+// Página de case.
 //
-// - Barra fixa no topo: voltar, o logo pequeno (aparece quando o grande sai da
-//   tela), o número da obra e o botão "Ficha técnica", que abre a ficha num
-//   painel logo abaixo da barra.
-// - A capa cresce de cartão com margem até ocupar a largura toda. A imagem fica
-//   sempre inteira: muda o tamanho, nunca o recorte.
-// - Todas as imagens do case viram uma galeria. No computador ela fica presa na
-//   tela e a rolagem para baixo faz as imagens passarem para o lado. No celular,
-//   ou com "reduzir movimento", é um carrossel de arrastar com o dedo.
+// - Barra fixa no topo: voltar, o logo pequeno e o número da obra (aparecem
+//   quando o título sai da tela) e o botão "Ficha técnica", que surge junto e
+//   abre a ficha num painel logo abaixo da barra.
+// - Como um post (blog-5): fio de leitura na barra; título, frase e uma linha
+//   de dados; a capa inteira; o texto embaixo em colunas; depois o visor de
+//   imagens, as conquistas e a ficha completa numa caixa como a do Sobre.
 import { Link } from 'react-router-dom';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { startMorph } from '../morph.js';
 import { useT, LangSwitch } from '../i18n.jsx';
-import { obras, ui } from '../data/content.js';
+import { obras, sobre, ui } from '../data/content.js';
 import Pic from '../components/Pic.jsx';
 import './case2.css';
 
 const TXT = {
   ficha: { pt: 'Ficha técnica', en: 'Project details' },
+  fichaShort: { pt: 'Ficha', en: 'Details' },
   close: { pt: 'Fechar', en: 'Close' },
   gallery: { pt: 'Telas', en: 'Screens' },
 };
 
-// Barra fixa no topo. A ficha técnica abre por um botão escuro, bem visível, e
-// desce como um painel logo abaixo da barra; acompanha a rolagem. Abre e fecha
+// Barra fixa no topo. A ficha técnica abre por um botão escuro, que só aparece
+// depois que a ficha da abertura sai da tela, e desce como um painel logo abaixo da barra; acompanha a rolagem. Abre e fecha
 // com a mesma animação (altura 0 ↔ conteúdo). Fecha com Esc, no botão ou
 // clicando fora.
 const EASE = [0.22, 1, 0.36, 1];
+// barra de leitura (blog-5): fio vermelho embaixo da barra, acompanha a rolagem
+function Progress() {
+  const { scrollYProgress } = useScroll();
+  const x = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  return <motion.span className="c2-prog" style={{ scaleX: x }} aria-hidden="true" />;
+}
+
 function Bar({ c, t, logoHidden }) {
-  const [open, setOpen] = useState(false);
-  const wrap = useRef(null);
-  const btn = useRef(null);
-  const reduce = useReducedMotion();
   const row = obras.rows.find((r) => r.slug === c.slug);
-  const first = c.ficha.find((r) => r.k);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
-    const onDown = (e) => { if (wrap.current && !wrap.current.contains(e.target)) setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onDown);
-    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
-  }, [open]);
-  const dur = reduce ? 0 : 0.5;
   return (
-    <div ref={wrap} className={`c2-bar${open ? ' is-open' : ''}`}>
+    <div className="c2-bar">
+      <Progress />
       <div className="c2-bar-row mono">
         <Link className="lnk c2-back" to="/" state={{ to: 'obras' }}>{t(ui.back)}</Link>
         <span className={`c2-mini${logoHidden ? ' is-on' : ''}`} aria-hidden={!logoHidden}>
           {row?.logo && <img src={row.logo.color} alt="" style={{ height: Math.min(22, row.logo.h * 0.6) }} />}
           <span className="c2-num">{t(c.num)}</span>
         </span>
-        {first && <span className="c2-peek" dangerouslySetInnerHTML={{ __html: t(first.v) }} />}
         <span className="c2-right">
           <LangSwitch />
-          <button
-            ref={btn}
-            type="button"
-            className="c2-fbtn"
-            aria-expanded={open}
-            aria-controls="c2-ficha"
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span className="c2-fbtn-t">{t(TXT.ficha)}</span>
-            <span className="c2-fbtn-n" aria-hidden="true">{String(c.ficha.length).padStart(2, '0')}</span>
-            <span className="c2-fbtn-ico" aria-hidden="true">
-              <motion.span className="c2-fbtn-plus" animate={{ rotate: open ? 45 : 0 }} transition={{ duration: reduce ? 0 : 0.35, ease: EASE }} />
-            </span>
-          </button>
         </span>
       </div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id="c2-ficha"
-            key="ficha"
-            className="c2-ficha mono"
-            initial={{ height: 0 }}
-            animate={{ height: 'auto', transition: { duration: dur, ease: EASE } }}
-            exit={{ height: 0, transition: { duration: reduce ? 0 : 0.38, ease: EASE } }}
-          >
-            <div className="c2-ficha-in">
-              <div className="c2-ficha-grid">
-              {c.ficha.map((r, i) => (
-                <motion.div
-                  key={i}
-                  className="c2-f"
-                  initial={{ opacity: 0, y: reduce ? 0 : 12 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: EASE, delay: reduce ? 0 : 0.08 + i * 0.04 } }}
-                  exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.15 } }}
-                >
-                  {r.k && <span className="c2-k">{t(r.k)}</span>}
-                  <span dangerouslySetInnerHTML={{ __html: t(r.v) }} />
-                </motion.div>
-              ))}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
 
-// Galeria presa (computador): a altura do bloco é a distância que a faixa de
-// imagens precisa andar para o lado, então rolar 1 px para baixo anda 1 px para o lado.
-function Gallery({ imgs, t }) {
-  const wrap = useRef(null);
-  const track = useRef(null);
-  const [pinned, setPinned] = useState(false);
+// Visor de imagens numa caixa como as faixas de mapa da home: a imagem à
+// esquerda, inteira; à direita, a contagem, a lista numerada das telas e as
+// setas. Ocupa uma tela só; teclado e arrastar no celular também trocam.
+function Viewer({ imgs, t }) {
   const [i, setI] = useState(0);
-  const [h, setH] = useState(0);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-    const set = () => setPinned(mq.matches && imgs.length > 1);
-    set();
-    mq.addEventListener('change', set);
-    return () => mq.removeEventListener('change', set);
-  }, [imgs.length]);
-
-  const measure = useCallback(() => {
-    if (!pinned || !track.current) return;
-    const extra = Math.max(0, track.current.scrollWidth - track.current.clientWidth);
-    setH(window.innerHeight + extra);
-  }, [pinned]);
-
-  useLayoutEffect(() => {
-    if (!pinned) { setH(0); return; }
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(track.current);
-    window.addEventListener('resize', measure);
-    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
-  }, [pinned, measure]);
-
-  // presa: a rolagem vertical vira deslocamento horizontal
-  useEffect(() => {
-    if (!pinned) return;
-    let raf = 0;
-    const slides = () => [...track.current.children];
-    const update = () => {
-      raf = 0;
-      const el = wrap.current, tr = track.current;
-      if (!el || !tr) return;
-      const r = el.getBoundingClientRect();
-      const max = tr.scrollWidth - tr.clientWidth;
-      const x = Math.min(max, Math.max(0, -r.top));
-      tr.style.transform = `translate3d(${-x}px,0,0)`;
-      // a imagem "atual" é a que está mais perto da borda esquerda
-      const s = slides();
-      let best = 0, d = Infinity;
-      s.forEach((n, k) => { const dd = Math.abs(n.offsetLeft - x); if (dd < d) { d = dd; best = k; } });
-      setI(x >= max - 2 ? s.length - 1 : best);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); if (track.current) track.current.style.transform = ''; };
-  }, [pinned, h]);
-
-  // carrossel de arrastar: o contador acompanha a rolagem lateral
-  const onSwipe = () => {
-    if (pinned) return;
-    const tr = track.current;
-    const s = [...tr.children];
-    let best = 0, d = Infinity;
-    s.forEach((n, k) => { const dd = Math.abs(n.offsetLeft - tr.offsetLeft - tr.scrollLeft); if (dd < d) { d = dd; best = k; } });
-    setI(best);
-  };
-  const go = (dir) => {
-    const tr = track.current;
-    const n = tr.children[Math.min(imgs.length - 1, Math.max(0, i + dir))];
-    if (n) tr.scrollTo({ left: n.offsetLeft - tr.offsetLeft, behavior: 'smooth' });
-  };
-
   const n = imgs.length;
-  // uma imagem só não precisa de carrossel: entra inteira, na largura da página
-  if (n === 1) {
-    return (
-      <figure className="c2-single">
-        <Pic src={imgs[0].src} sizes="100vw" alt={t(imgs[0].alt)} loading="lazy" />
-        <figcaption className="mono">{t(imgs[0].alt)}</figcaption>
-      </figure>
-    );
-  }
+  const go = (d) => setI((k) => Math.min(n - 1, Math.max(0, k + d)));
+  const x0 = useRef(null);
+  const im = imgs[i];
+  const nn = (k) => String(k + 1).padStart(2, '0');
   return (
-    <section className={`c2-gal${pinned ? ' is-pinned' : ''}`} ref={wrap} style={pinned && h ? { height: h } : undefined} aria-label={t(TXT.gallery)}>
-      <div className="c2-gal-stage">
-        <div className="c2-gal-track" ref={track} onScroll={onSwipe}>
-          {imgs.map((im, k) => (
-            <figure key={k} className="c2-slide" aria-label={`${k + 1} / ${n}`}>
-              <Pic src={im.src} sizes="(max-width: 900px) 86vw, 70vw" alt={t(im.alt)} loading={k < 2 ? 'eager' : 'lazy'} />
-            </figure>
-          ))}
-        </div>
-        <div className="c2-gal-foot mono">
-          <span className="c2-count">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span>
-          <span className="c2-cap">{t(imgs[i]?.alt)}</span>
-          {!pinned && n > 1 && (
-            <span className="c2-arrows">
-              <button type="button" onClick={() => go(-1)} disabled={i <= 0} aria-label="Anterior">←</button>
-              <button type="button" onClick={() => go(1)} disabled={i >= n - 1} aria-label="Próxima">→</button>
-            </span>
-          )}
-        </div>
+    <section className={`c2-gal${n > 1 ? '' : ' is-one'}`} aria-label={t(TXT.gallery)} aria-roledescription="carousel">
+      <div
+        className="c2-stage"
+        tabIndex={n > 1 ? 0 : undefined}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}
+        onPointerDown={(e) => { x0.current = e.clientX; }}
+        onPointerUp={(e) => { if (x0.current == null) return; const dx = e.clientX - x0.current; x0.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.div key={i} className="c2-stage-img" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <Pic src={im.src} sizes="(max-width: 900px) 100vw, 75vw" alt={t(im.alt)} draggable={false} />
+          </motion.div>
+        </AnimatePresence>
       </div>
+      {n > 1 && (
+        <div className="c2-gal-info mono">
+          <span aria-live="polite">{nn(i)} / {String(n).padStart(2, '0')}</span>
+          <span className="c2-gal-alt">{t(im.alt)}</span>
+          <span className="c2-arrows">
+            <button type="button" onClick={() => go(-1)} disabled={i <= 0} aria-label="Anterior">←</button>
+            <button type="button" onClick={() => go(1)} disabled={i >= n - 1} aria-label="Próxima">→</button>
+          </span>
+        </div>
+      )}
     </section>
   );
 }
 
-function Text({ b, t }) {
+function Rows({ b, t }) {
   return (
-    <div className="c2-sec">
+    <div className="c2-rows">
       <p className="label">{t(b.label)}</p>
-      <p className="c2-p" dangerouslySetInnerHTML={{ __html: t(b.html) }} />
-    </div>
-  );
-}
-
-function List({ b, t }) {
-  return (
-    <div className="c2-sec">
-      <p className="label">{t(b.label)}</p>
-      <div className="mono c2-list">
-        {(b.rows || []).map((r, k) => <div key={k}><span>{t(r[0])}</span><span>{t(r[1])}</span></div>)}
-        {(b.items || []).map((x, k) => <div key={k} className="c2-li" dangerouslySetInnerHTML={{ __html: t(x) }} />)}
-      </div>
+      {(b.rows || []).map((r, k) => (
+        <div key={k} className="row"><span className="mono">{t(r[0])}</span><p>{t(r[1])}</p></div>
+      ))}
+      {(b.items || []).map((x, k) => (
+        <div key={k} className="row"><span className="mono">{String(k + 1).padStart(2, '0')}</span><p className="c2-li" dangerouslySetInnerHTML={{ __html: t(x) }} /></div>
+      ))}
     </div>
   );
 }
@@ -256,7 +130,7 @@ export default function CaseV2({ c }) {
   const logo = useRef(null);
   const [logoHidden, setLogoHidden] = useState(false);
 
-  // o logo pequeno da barra só aparece quando o grande sai da tela
+  // logo pequeno e botão da ficha só aparecem quando a ficha da abertura sai da tela
   useEffect(() => {
     const el = logo.current;
     if (!el) return;
@@ -265,40 +139,69 @@ export default function CaseV2({ c }) {
     return () => io.disconnect();
   }, []);
 
+  const idx = obras.rows.findIndex((r) => r.slug === c.slug);
+  const row = obras.rows[idx];
   const cover = c.blocks.find((b) => b.t === 'cover');
   const texts = c.blocks.filter((b) => b.t === 'text');
   const imgs = c.blocks.filter((b) => b.t === 'images').flatMap((b) => b.imgs);
   const rest = c.blocks.filter((b) => b.t === 'list' || b.t === 'bullets');
   const notes = c.blocks.filter((b) => b.t === 'note');
   const next = c.blocks.find((b) => b.t === 'next');
+  const facts = c.ficha.filter((r) => r.k);
+  const links = c.ficha.filter((r) => !r.k);
+  const cols = texts.length === 4 ? 2 : Math.min(3, texts.length);
+
 
   return (
-    <div className="case c2">
+    <div className="case c2 c2-post">
       <Bar c={c} t={t} logoHidden={logoHidden} />
-      <header className="c2-head">
-        <p className="label">{t(c.label)}</p>
-        <h1 ref={logo} style={{ margin: 0 }}>
-          {c.title.type === 'logo'
-            ? <img className="c-logo" data-morph="logo" src={c.title.src} alt={c.title.alt} style={{ display: 'block', height: c.title.h, width: 'auto', marginTop: 26 }} />
-            : <span className="c-h1">{c.title.text}</span>}
-        </h1>
-        <p className="fell c-tag" style={{ margin: '20px 0 0', fontSize: 26 }}>{t(c.tag)}</p>
-        {c.nameNote && <p className="name-note">{t(c.nameNote)}</p>}
-      </header>
+      <div className="wrap">
+        <header className="c2-head" ref={logo}>
+          <p className="label">{t(c.label)}</p>
+          <h1 style={{ margin: 0 }}>
+            {c.title.type === 'logo'
+              ? <img className="c-logo" data-morph="logo" src={c.title.src} alt={c.title.alt} style={{ display: 'block', height: c.title.h, width: 'auto' }} />
+              : <span className="c-h1">{c.title.text}</span>}
+          </h1>
+          <p className="fell c-tag">{t(c.tag)}</p>
+          {c.nameNote && <p className="name-note">{t(c.nameNote)}</p>}
+          <p className="mono c2-meta">
+            {row && <span>{t(row.period)}</span>}
+            {links.map((r, i) => <span key={i} className="c2-meta-l" dangerouslySetInnerHTML={{ __html: t(r.v) }} />)}
+          </p>
+        </header>
+      </div>
 
       {cover && (
-        <div className="c2-cover-wrap">
-          <div className="c2-cover" data-morph="cover" style={{ aspectRatio: cover.ar, background: cover.bg }}>
-            <Pic className="ph" src={cover.src} sizes="100vw" alt={t(cover.alt)} />
-          </div>
+        <div className="c2-hero" data-morph="cover" style={{ background: cover.bg }}>
+          <Pic className="ph" src={cover.src} sizes="100vw" alt={t(cover.alt)} />
         </div>
       )}
 
-      {texts.map((b, k) => <Text key={k} b={b} t={t} />)}
-      {imgs.length > 0 && <Gallery imgs={imgs} t={t} />}
-      {rest.map((b, k) => <List key={k} b={b} t={t} />)}
-      {notes.map((b, k) => <p key={k} className="mono c-note c2-note" dangerouslySetInnerHTML={{ __html: t(b.html) }} />)}
-      {next && <Next slug={next.slug} t={t} />}
+      <div className="wrap">
+        <dl id="ficha" className="c2-fi">
+          {facts.map((r, i) => (
+            <div key={i}>
+              <dt className="mono">{t(r.k)}</dt>
+              <dd dangerouslySetInnerHTML={{ __html: t(r.v) }} />
+            </div>
+          ))}
+        </dl>
+        {texts.length > 0 && (
+          <div className="c2-cols" style={{ '--n': cols }}>
+            {texts.map((b, k) => (
+              <div key={k}>
+                <p className="label">{t(b.label)}</p>
+                <p className="c2-p" dangerouslySetInnerHTML={{ __html: t(b.html) }} />
+              </div>
+            ))}
+          </div>
+        )}
+        {imgs.length > 0 && <Viewer imgs={imgs} t={t} />}
+        {rest.map((b, k) => <Rows key={k} b={b} t={t} />)}
+        {notes.map((b, k) => <p key={k} className="mono c2-note" dangerouslySetInnerHTML={{ __html: t(b.html) }} />)}
+        {next && <Next slug={next.slug} t={t} />}
+      </div>
     </div>
   );
 }
