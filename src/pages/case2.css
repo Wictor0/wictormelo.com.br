@@ -197,3 +197,15 @@
 .c2-post .c2-p{font-size:clamp(19px,1.5vw,22px);line-height:1.5;letter-spacing:-0.005em}
 .c2-post .c2-cols .label{margin:0 0 18px}
 @media (max-width:900px){.c2-fi{padding:16px 0 20px}.c2-post .c2-cols{margin-top:56px;gap:40px}}
+
+/* carrossel: a atual no meio, vizinhas aparecendo; a faixa sai da margem e vai até a borda da tela */
+.c2-gal{--sw:min(72vw,1100px)}
+.c2-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100vw;margin-left:calc(50% - 50vw);padding:0 calc((100vw - var(--sw)) / 2);box-sizing:border-box;outline:0}
+.c2-track::-webkit-scrollbar{display:none}
+.c2-track:focus-visible{box-shadow:inset 0 0 0 2px #B4271D}
+.c2-slide{flex:0 0 var(--sw);aspect-ratio:16/9;scroll-snap-align:center;opacity:.4;transition:opacity .35s;cursor:pointer}
+.c2-slide.is-on{opacity:1;cursor:default}
+.c2-slide img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.c2-gal.is-one .c2-slide{opacity:1}
+@media (hover:hover){.c2-slide:not(.is-on):hover{opacity:.7}}
+@media (max-width:900px){.c2-gal{--sw:86vw}.c2-track{gap:12px}.c2-slide{aspect-ratio:16/10}}

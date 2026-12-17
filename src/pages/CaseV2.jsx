@@ -53,35 +53,46 @@ function Bar({ c, t, logoHidden }) {
   );
 }
 
-// Visor de imagens numa caixa como as faixas de mapa da home: a imagem à
-// esquerda, inteira; à direita, a contagem, a lista numerada das telas e as
-// setas. Ocupa uma tela só; teclado e arrastar no celular também trocam.
+// Visor de imagens: a atual no meio e as vizinhas aparecendo dos lados,
+// para dar a entender que tem mais. Rola com o dedo, o trackpad, as setas
+// ou clicando numa vizinha; a linha de baixo diz qual é e o que mostra.
 function Viewer({ imgs, t }) {
   const [i, setI] = useState(0);
   const n = imgs.length;
-  const go = (d) => setI((k) => Math.min(n - 1, Math.max(0, k + d)));
-  const x0 = useRef(null);
-  const im = imgs[i];
+  const track = useRef(null);
+  const reduce = useReducedMotion();
   const nn = (k) => String(k + 1).padStart(2, '0');
+  const to = (k) => {
+    const el = track.current?.children[k];
+    if (!el) return;
+    const tr = track.current;
+    tr.scrollTo({ left: el.offsetLeft - (tr.clientWidth - el.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const go = (d) => to(Math.min(n - 1, Math.max(0, i + d)));
+  const onScroll = () => {
+    const tr = track.current; if (!tr) return;
+    const mid = tr.scrollLeft + tr.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    [...tr.children].forEach((el, k) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = k; } });
+    setI(best);
+  };
   return (
     <section className={`c2-gal${n > 1 ? '' : ' is-one'}`} aria-label={t(TXT.gallery)} aria-roledescription="carousel">
       <div
-        className="c2-stage"
+        className="c2-track" ref={track} onScroll={onScroll}
         tabIndex={n > 1 ? 0 : undefined}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}
-        onPointerDown={(e) => { x0.current = e.clientX; }}
-        onPointerUp={(e) => { if (x0.current == null) return; const dx = e.clientX - x0.current; x0.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } }}
       >
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.div key={i} className="c2-stage-img" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-            <Pic src={im.src} sizes="(max-width: 900px) 100vw, 75vw" alt={t(im.alt)} draggable={false} />
-          </motion.div>
-        </AnimatePresence>
+        {imgs.map((im, k) => (
+          <div key={k} className={`c2-slide${k === i ? ' is-on' : ''}`} onClick={() => k !== i && to(k)} aria-hidden={k !== i}>
+            <Pic src={im.src} sizes="(max-width: 900px) 86vw, 72vw" alt={t(im.alt)} draggable={false} loading={k > 1 ? 'lazy' : undefined} />
+          </div>
+        ))}
       </div>
       {n > 1 && (
         <div className="c2-gal-info mono">
           <span aria-live="polite">{nn(i)} / {String(n).padStart(2, '0')}</span>
-          <span className="c2-gal-alt">{t(im.alt)}</span>
+          <span className="c2-gal-alt">{t(imgs[i].alt)}</span>
           <span className="c2-arrows">
             <button type="button" onClick={() => go(-1)} disabled={i <= 0} aria-label="Anterior">←</button>
             <button type="button" onClick={() => go(1)} disabled={i >= n - 1} aria-label="Próxima">→</button>
