@@ -20,6 +20,8 @@ function shouldSkip() {
   try {
     if (sessionStorage.getItem('intro-seen')) return true;
   } catch {}
+  // robôs de busca e de prévia de link veem o site direto, sem a abertura
+  if (/bot|google|crawl|spider|slurp|facebookexternalhit|whatsapp|linkedin/i.test(navigator.userAgent || '')) return true;
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
