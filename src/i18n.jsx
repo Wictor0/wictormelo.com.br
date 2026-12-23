@@ -7,6 +7,9 @@ function initialLang() {
     const saved = localStorage.getItem('lang');
     if (saved === 'pt' || saved === 'en') return saved;
   } catch {}
+  // Robôs de busca (Googlebot e cia.) chegam com o navegador em inglês. Eles leem
+  // o site em português, a língua do conteúdo indexado e das descrições.
+  if (/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|linkedin/i.test(navigator.userAgent || '')) return 'pt';
   return (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
 }
 
