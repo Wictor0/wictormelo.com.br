@@ -62,7 +62,7 @@
 .c2-bar{position:sticky}
 .c2-prog{position:absolute;left:0;right:0;bottom:-1.5px;height:2px;background:#B4271D;transform-origin:0 50%;z-index:1}
 .c2-post .c2-head{padding-top:72px}
-.c2-post .c2-head .c-tag{margin:18px 0 0;font-size:clamp(26px,2.6vw,38px);line-height:1.15;color:#B4271D;max-width:900px}
+.c2-post .c2-head .c-tag{margin:18px 0 0;font-size:clamp(22px,1.7vw,26px);line-height:1.25;color:#B4271D;max-width:900px}
 .c2-meta{display:flex;flex-wrap:wrap;gap:6px 0;margin:32px 0 0;padding-top:16px;border-top:1.5px solid #181614;font-size:11px;line-height:1.6}
 .c2-meta>span{white-space:nowrap}
 .c2-meta>span+span::before{content:"·";margin:0 12px;opacity:.4}
