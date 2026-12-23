@@ -2232,22 +2232,12 @@ export const cases = [
    },
    {
     "k": {
-     "pt": "Design",
-     "en": "Design"
+     "pt": "Design e conteúdo",
+     "en": "Design and copy"
     },
     "v": {
      "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>",
      "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>"
-    }
-   },
-   {
-    "k": {
-     "pt": "Conteúdo",
-     "en": "Copy"
-    },
-    "v": {
-     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>",
-     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>"
     }
    },
    {
@@ -2298,8 +2288,8 @@ export const cases = [
      "en": "What I did"
     },
     "html": {
-     "pt": "O design é da Gihany Aiub, com direção de arte do Rafael Affonso e textos da Elizabeth Andrade. Eu desenvolvi o site no Webflow e deixei o CMS todo configurado, para cada conteúdo novo já entrar no lugar certo, com o layout pronto.",
-     "en": "The design is by Gihany Aiub, with art direction by Rafael Affonso and copy by Elizabeth Andrade. I built the site in Webflow and set up the whole CMS, so each new piece of content lands in the right place with its layout ready."
+     "pt": "O design e os textos são da Gihany Aiub, com direção de arte do Rafael Affonso. Eu desenvolvi o site no Webflow e deixei o CMS todo configurado, para cada conteúdo novo já entrar no lugar certo, com o layout pronto.",
+     "en": "The design and copy are by Gihany Aiub, with art direction by Rafael Affonso. I built the site in Webflow and set up the whole CMS, so each new piece of content lands in the right place with its layout ready."
     }
    },
    {
