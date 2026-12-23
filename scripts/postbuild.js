@@ -2,6 +2,7 @@
 // cada rota (/obras/<slug>/) e para 404.html, assim qualquer link abre direto.
 // Em cada cópia trocamos título, descrição, canonical e imagem de compartilhamento
 // pelos dados daquele case, para o Google e o WhatsApp mostrarem o certo.
+// No fim gera sitemap.xml e robots.txt.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { cases } from '../src/data/cases.js';
 import { obras } from '../src/data/content.js';
@@ -73,5 +74,20 @@ writeFileSync('dist/pernambuco/index.html', withMeta({
   url: `${SITE}/pernambuco/`,
   image: `${SITE}/og-pernambuco.jpg`,
 }));
-writeFileSync('dist/404.html', html);
-console.log(`postbuild: ${cases.length} páginas de case, /pernambuco e 404.html`);
+// a 404 não deve aparecer na busca
+writeFileSync('dist/404.html', html.replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
+
+// sitemap e robots, refeitos a cada deploy com a data do dia
+const today = new Date().toISOString().slice(0, 10);
+const pages = [
+  { loc: `${SITE}/`, priority: '1.0' },
+  ...cases.map((c) => ({ loc: `${SITE}/obras/${c.slug}/`, priority: '0.8' })),
+  { loc: `${SITE}/pernambuco/`, priority: '0.4' },
+];
+writeFileSync('dist/sitemap.xml',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map((p) => `  <url><loc>${p.loc}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n') +
+  '\n</urlset>\n');
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`postbuild: ${cases.length} páginas de case, /pernambuco, 404.html, sitemap.xml (${pages.length} urls) e robots.txt`);
