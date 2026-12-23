@@ -3,8 +3,8 @@ export const cases = [
  {
   "slug": "recria",
   "num": {
-   "pt": "01/13",
-   "en": "01/13"
+   "pt": "01/14",
+   "en": "01/14"
   },
   "label": {
    "pt": "Obra 01, mai 2023 → hoje",
@@ -211,8 +211,8 @@ export const cases = [
  {
   "slug": "agora",
   "num": {
-   "pt": "02/13",
-   "en": "02/13"
+   "pt": "02/14",
+   "en": "02/14"
   },
   "label": {
    "pt": "Obra 02, jul 2024 → nov 2025",
@@ -408,8 +408,8 @@ export const cases = [
  {
   "slug": "munganga",
   "num": {
-   "pt": "03/13",
-   "en": "03/13"
+   "pt": "03/14",
+   "en": "03/14"
   },
   "label": {
    "pt": "Obra 03, ago 2024 → dez 2025",
@@ -581,8 +581,8 @@ export const cases = [
  {
   "slug": "copiba",
   "num": {
-   "pt": "04/13",
-   "en": "04/13"
+   "pt": "04/14",
+   "en": "04/14"
   },
   "label": {
    "pt": "Obra 04, fev → mar 2025",
@@ -755,8 +755,8 @@ export const cases = [
  {
   "slug": "econecta",
   "num": {
-   "pt": "05/13",
-   "en": "05/13"
+   "pt": "05/14",
+   "en": "05/14"
   },
   "label": {
    "pt": "Obra 05, nov → dez 2024",
@@ -769,8 +769,8 @@ export const cases = [
    "h": 70
   },
   "tag": {
-   "pt": "Sustentabilidade e ação comunitária.",
-   "en": "Sustainability and community action."
+   "pt": "Conectando sustentabilidade e ação comunitária.",
+   "en": "Connecting sustainability and community action."
   },
   "ficha": [
    {
@@ -906,8 +906,8 @@ export const cases = [
  {
   "slug": "skill-sphere",
   "num": {
-   "pt": "06/13",
-   "en": "06/13"
+   "pt": "06/14",
+   "en": "06/14"
   },
   "label": {
    "pt": "Obra 06, dez 2024",
@@ -1038,8 +1038,8 @@ export const cases = [
  {
   "slug": "nivelo",
   "num": {
-   "pt": "07/13",
-   "en": "07/13"
+   "pt": "07/14",
+   "en": "07/14"
   },
   "label": {
    "pt": "Obra 07, out 2024",
@@ -1052,8 +1052,8 @@ export const cases = [
    "h": 120
   },
   "tag": {
-   "pt": "Revolucionando a educação com inclusão.",
-   "en": "Rethinking education through inclusion."
+   "pt": "Fechando lacunas de aprendizagem, sem deixar ninguém de fora.",
+   "en": "Closing learning gaps, leaving no one out."
   },
   "ficha": [
    {
@@ -1177,8 +1177,8 @@ export const cases = [
  {
   "slug": "asp-pe",
   "num": {
-   "pt": "08/13",
-   "en": "08/13"
+   "pt": "08/14",
+   "en": "08/14"
   },
   "label": {
    "pt": "Obra 08, jan → mar 2025",
@@ -1191,8 +1191,8 @@ export const cases = [
    "h": 140
   },
   "tag": {
-   "pt": "Associação de Parkinson de Pernambuco.",
-   "en": "Parkinson's Association of Pernambuco."
+   "pt": "Abraçando vidas, transformando movimentos.",
+   "en": "Embracing lives, transforming movement."
   },
   "ficha": [
    {
@@ -1266,8 +1266,8 @@ export const cases = [
  {
   "slug": "gozo-escopico",
   "num": {
-   "pt": "09/13 · projeto pessoal",
-   "en": "09/13 · personal project"
+   "pt": "09/14 · projeto pessoal",
+   "en": "09/14 · personal project"
   },
   "label": {
    "pt": "Obra 09, set 2026 → hoje",
@@ -1485,8 +1485,8 @@ export const cases = [
  {
   "slug": "gozo-literario",
   "num": {
-   "pt": "10/13 · projeto pessoal",
-   "en": "10/13 · personal project"
+   "pt": "10/14 · projeto pessoal",
+   "en": "10/14 · personal project"
   },
   "label": {
    "pt": "Obra 10, set 2026 → hoje",
@@ -1715,8 +1715,8 @@ export const cases = [
  {
   "slug": "musa",
   "num": {
-   "pt": "11/13 · feito na SELVA",
-   "en": "11/13 · made at SELVA"
+   "pt": "11/14",
+   "en": "11/14"
   },
   "label": {
    "pt": "Obra 11, 2026",
@@ -1729,8 +1729,8 @@ export const cases = [
    "h": 96
   },
   "tag": {
-   "pt": "Gestão de resíduos com cara de futuro.",
-   "en": "Waste management that looks like the future."
+   "pt": "Gestão inteligente de resíduos.",
+   "en": "Smart waste management."
   },
   "ficha": [
    {
@@ -1769,8 +1769,8 @@ export const cases = [
      "en": "Agency"
     },
     "v": {
-     "pt": "SELVA Agency",
-     "en": "SELVA Agency"
+     "pt": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>"
     }
    },
    {
@@ -1873,8 +1873,8 @@ export const cases = [
  {
   "slug": "aika",
   "num": {
-   "pt": "12/13 · feito na SELVA",
-   "en": "12/13 · made at SELVA"
+   "pt": "12/14",
+   "en": "12/14"
   },
   "label": {
    "pt": "Obra 12, 2026",
@@ -1887,8 +1887,8 @@ export const cases = [
    "h": 110
   },
   "tag": {
-   "pt": "Uma loja com a calma da marca.",
-   "en": "A store with the brand's calm."
+   "pt": "O cuidado faz parte da vida.",
+   "en": "Care is part of life."
   },
   "ficha": [
    {
@@ -1937,8 +1937,8 @@ export const cases = [
      "en": "Agency"
     },
     "v": {
-     "pt": "SELVA Agency",
-     "en": "SELVA Agency"
+     "pt": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>"
     }
    },
    {
@@ -2029,8 +2029,8 @@ export const cases = [
  {
   "slug": "scaffold-play",
   "num": {
-   "pt": "13/13 · feito na SELVA",
-   "en": "13/13 · made at SELVA"
+   "pt": "13/14",
+   "en": "13/14"
   },
   "label": {
    "pt": "Obra 13, 2025",
@@ -2043,8 +2043,8 @@ export const cases = [
    "h": 100
   },
   "tag": {
-   "pt": "Um site simples que não perde nenhum inscrito.",
-   "en": "A simple site that never loses a sign-up."
+   "pt": "Aprendizado para líderes e gestores colocarem em prática.",
+   "en": "Learning that leaders and managers put into practice."
   },
   "ficha": [
    {
@@ -2093,8 +2093,8 @@ export const cases = [
      "en": "Agency"
     },
     "v": {
-     "pt": "SELVA Agency",
-     "en": "SELVA Agency"
+     "pt": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>"
     }
    },
    {
@@ -2172,6 +2172,176 @@ export const cases = [
       "alt": {
        "pt": "Scaffold Play, jornada da trilha em módulos",
        "en": "Scaffold Play, the track journey in modules"
+      }
+     }
+    ]
+   },
+   {
+    "t": "note",
+    "html": {
+     "pt": "Projeto feito na SELVA Agency, mostrado aqui com autorização da agência. Design, direção e conteúdo são de quem está creditado na ficha; o desenvolvimento é meu.",
+     "en": "Project made at SELVA Agency, shown here with the agency's permission. Design, direction and copy are by the people credited above; the development is mine."
+    }
+   },
+   {
+    "t": "next",
+    "slug": "ibeji"
+   }
+  ]
+ },
+ {
+  "slug": "ibeji",
+  "num": {
+   "pt": "14/14",
+   "en": "14/14"
+  },
+  "label": {
+   "pt": "Obra 14, 2026",
+   "en": "Work 14, 2026"
+  },
+  "title": {
+   "type": "logo",
+   "src": "/assets/selva-ibeji-logo.svg",
+   "alt": "Ibeji",
+   "h": 96
+  },
+  "tag": {
+   "pt": "Pensamento estratégico para a infraestrutura no Brasil.",
+   "en": "Strategic thinking for infrastructure in Brazil."
+  },
+  "ficha": [
+   {
+    "k": {
+     "pt": "Papel",
+     "en": "Role"
+    },
+    "v": {
+     "pt": "Desenvolvimento no Webflow · Configuração do CMS",
+     "en": "Webflow development · CMS setup"
+    }
+   },
+   {
+    "k": {
+     "pt": "Direção de arte",
+     "en": "Art direction"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/rrafael-affonso\" target=\"_blank\" rel=\"noopener\">Rafael Affonso ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Design",
+     "en": "Design"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/gihanyaiub\" target=\"_blank\" rel=\"noopener\">Gihany Aiub ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Conteúdo",
+     "en": "Copy"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.linkedin.com/in/elizabeth-andradee\" target=\"_blank\" rel=\"noopener\">Elizabeth Andrade ↗</a>"
+    }
+   },
+   {
+    "k": {
+     "pt": "Agência",
+     "en": "Agency"
+    },
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://www.selva.agency/\" target=\"_blank\" rel=\"noopener\">SELVA Agency ↗</a>"
+    }
+   },
+   {
+    "k": null,
+    "v": {
+     "pt": "<a class=\"lnk\" href=\"https://ibeji.org.br/\" target=\"_blank\" rel=\"noopener\">ibeji.org.br ↗</a>",
+     "en": "<a class=\"lnk\" href=\"https://ibeji.org.br/\" target=\"_blank\" rel=\"noopener\">ibeji.org.br ↗</a>"
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "t": "cover",
+    "src": "/assets/selva-ibeji-1.jpg",
+    "alt": {
+     "pt": "Ibeji, página inicial",
+     "en": "Ibeji, home page"
+    },
+    "ar": "9 / 5",
+    "bg": "#E6DECF",
+    "maxh": false
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O desafio",
+     "en": "The challenge"
+    },
+    "html": {
+     "pt": "O Ibeji é um think tank de direito e infraestrutura com muito conteúdo: livros, revistas, uma enciclopédia do setor, eventos, mídias e membros. O site precisava organizar tudo isso e deixar o instituto adicionar coisa nova sem depender de código.",
+     "en": "Ibeji is a think tank on law and infrastructure with a lot of content: books, journals, an encyclopedia of the sector, events, media and members. The site had to organise all of it and let the institute add new material without touching code."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "O que eu fiz",
+     "en": "What I did"
+    },
+    "html": {
+     "pt": "O design é da Gihany Aiub, com direção de arte do Rafael Affonso e textos da Elizabeth Andrade. Eu desenvolvi o site no Webflow e deixei o CMS todo configurado, para cada conteúdo novo já entrar no lugar certo, com o layout pronto.",
+     "en": "The design is by Gihany Aiub, with art direction by Rafael Affonso and copy by Elizabeth Andrade. I built the site in Webflow and set up the whole CMS, so each new piece of content lands in the right place with its layout ready."
+    }
+   },
+   {
+    "t": "text",
+    "label": {
+     "pt": "Resultado",
+     "en": "Result"
+    },
+    "html": {
+     "pt": "O site foi lançado em dezembro de 2026, com o acervo reunido num lugar só e pronto para crescer pelo CMS.",
+     "en": "The site launched in December 2026, with the archive in one place and ready to grow through the CMS."
+    }
+   },
+   {
+    "t": "images",
+    "imgs": [
+     {
+      "src": "/assets/selva-ibeji-explorar.jpg",
+      "alt": {
+       "pt": "Ibeji, página Explorar",
+       "en": "Ibeji, Explore page"
+      }
+     },
+     {
+      "src": "/assets/selva-ibeji-biblioteca.jpg",
+      "alt": {
+       "pt": "Ibeji, destaques da Biblioteca",
+       "en": "Ibeji, Library highlights"
+      }
+     },
+     {
+      "src": "/assets/selva-ibeji-publicacao.jpg",
+      "alt": {
+       "pt": "Ibeji, página de uma publicação",
+       "en": "Ibeji, a publication page"
+      }
+     },
+     {
+      "src": "/assets/selva-ibeji-infrapedia.jpg",
+      "alt": {
+       "pt": "Ibeji, Infrapédia de A a Z",
+       "en": "Ibeji, Infrapédia from A to Z"
       }
      }
     ]

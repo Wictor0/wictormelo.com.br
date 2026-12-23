@@ -4,6 +4,7 @@
 const A = (f) => `/assets/${f}`;
 
 export const ui = {
+  madeAt: { pt: 'Feito na', en: 'Made at' },
   nav: [
     { id: 'sobre', pt: 'Sobre', en: 'About' },
     { id: 'obras', pt: 'Obras', en: 'Work' },
@@ -73,8 +74,8 @@ export const sobre = {
 export const obras = {
   label: { pt: '02 / Obras', en: '02 / Work' },
   title: { pt: 'Índice de obras', en: 'Index of work' },
-  meta: { pt: '13 projetos · 2023 → 2026', en: '13 projects · 2023 → 2026' },
-  cols: { pt: ['Nº', 'Projeto', 'Tipo', 'Papel', 'Período'], en: ['No.', 'Project', 'Type', 'Role', 'Period'] },
+  meta: { pt: '14 projetos · 2023 → 2026', en: '14 projects · 2023 → 2026' },
+  cols: { pt: ['Nº', 'Projeto', 'Papel', 'Período'], en: ['No.', 'Project', 'Role', 'Period'] },
   // logo: dark = versão escura (img) ou mask = classe CSS de máscara; color = versão colorida no hover
   rows: [
     { slug: 'recria', thumb: A('015a48fc846d.jpg'), c: '#2E9E6A', name: 'Recria', logo: { dark: A('recria-logo-dark.svg'), color: A('recria-logo-cor.svg'), h: 40, ar: '680 / 218' }, type: { pt: 'Economia circular', en: 'Circular economy' }, role: { pt: 'Dev · Design · Pitch', en: 'Dev · Design · Pitch' }, period: { pt: 'mai 2023 → hoje', en: 'May 2023 → now' } },
@@ -88,9 +89,10 @@ export const obras = {
     { slug: 'gozo-escopico', thumb: A('97622f01ccf2.jpg'), c: '#f85101', name: 'Gozo Escópico', logo: { mask: 'lg-gozo', color: A('e09edc8128ae.svg'), h: 40, ar: '516 / 200' }, type: { pt: 'App web de cinema · pessoal', en: 'Film web app · personal' }, role: { pt: 'Produto · Design · Full-stack', en: 'Product · Design · Full-stack' }, period: { pt: 'set 2026 → hoje', en: 'Sep 2026 → now' } },
     { slug: 'gozo-literario', thumb: A('lit-capa.jpg'), c: '#F15833', name: 'Gozo Literário', logo: { mask: 'lg-literario', color: A('lit-logo.svg'), h: 52, ar: '1537 / 1023' }, type: { pt: 'Clube de leitura · pessoal', en: 'Reading club · personal' }, role: { pt: 'Produto · Design · Full-stack', en: 'Product · Design · Full-stack' }, period: { pt: 'set 2026 → hoje', en: 'Sep 2026 → now' } },
     // feitos na SELVA Agency, com autorização. Musa e Aiká têm logo cinza: no hover ele fica no cinza da marca (--c); o Play tem logo colorido
-    { slug: 'musa', thumb: A('selva-musa-1.jpg'), c: '#2E2F2F', name: 'Musa', logo: { mask: 'lg-musa', color: A('selva-musa-logo.svg'), h: 34, ar: '100 / 30' }, type: { pt: 'Gestão de resíduos', en: 'Waste management' }, role: { pt: 'Dev Webflow · SELVA', en: 'Webflow dev · SELVA' }, period: { pt: '2026', en: '2026' } },
-    { slug: 'aika', thumb: A('selva-aika-1.jpg'), c: '#393930', name: 'Aiká Body & Soul', logo: { mask: 'lg-aika', color: A('selva-aika-logo.svg'), h: 40, ar: '87 / 39' }, type: { pt: 'E-commerce de bem-estar', en: 'Wellness e-commerce' }, role: { pt: 'Dev Shopify · SELVA', en: 'Shopify dev · SELVA' }, period: { pt: '2026', en: '2026' } },
-    { slug: 'scaffold-play', thumb: A('selva-scaffold-1.jpg'), c: '#E85C19', name: 'Scaffold Play', logo: { mask: 'lg-scaffold', color: A('selva-play-logo.svg'), h: 40, ar: '166 / 56' }, type: { pt: 'Educação para líderes', en: 'Leadership learning' }, role: { pt: 'Dev WordPress · n8n · SELVA', en: 'WordPress · n8n dev · SELVA' }, period: { pt: '2025', en: '2025' } },
+    { slug: 'musa', selva: true, thumb: A('selva-musa-1.jpg'), c: '#2E2F2F', name: 'Musa', logo: { mask: 'lg-musa', color: A('selva-musa-logo.svg'), h: 34, ar: '100 / 30' }, type: { pt: 'Gestão de resíduos', en: 'Waste management' }, role: { pt: 'Dev Webflow', en: 'Webflow dev' }, period: { pt: '2026', en: '2026' } },
+    { slug: 'aika', selva: true, thumb: A('selva-aika-1.jpg'), c: '#393930', name: 'Aiká Body & Soul', logo: { mask: 'lg-aika', color: A('selva-aika-logo.svg'), h: 40, ar: '87 / 39' }, type: { pt: 'E-commerce de bem-estar', en: 'Wellness e-commerce' }, role: { pt: 'Dev Shopify', en: 'Shopify dev' }, period: { pt: '2026', en: '2026' } },
+    { slug: 'scaffold-play', selva: true, thumb: A('selva-scaffold-1.jpg'), c: '#E85C19', name: 'Scaffold Play', logo: { mask: 'lg-scaffold', color: A('selva-play-logo.svg'), h: 40, ar: '166 / 56' }, type: { pt: 'Educação para líderes', en: 'Leadership learning' }, role: { pt: 'Dev WordPress · n8n', en: 'WordPress · n8n dev' }, period: { pt: '2025', en: '2025' } },
+    { slug: 'ibeji', selva: true, thumb: A('selva-ibeji-1.jpg'), c: '#686854', name: 'Ibeji', logo: { mask: 'lg-ibeji', color: A('selva-ibeji-logo.svg'), h: 38, ar: '103 / 55' }, type: { pt: 'Think tank de infraestrutura', en: 'Infrastructure think tank' }, role: { pt: 'Dev Webflow · CMS', en: 'Webflow dev · CMS' }, period: { pt: '2026', en: '2026' } },
   ],
 };
 

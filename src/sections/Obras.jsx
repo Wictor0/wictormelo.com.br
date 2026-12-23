@@ -4,6 +4,7 @@ import { useT } from '../i18n.jsx';
 import { obras, ui } from '../data/content.js';
 import { Strip } from '../components/Topo.jsx';
 import Pic from '../components/Pic.jsx';
+import Selva from '../components/Selva.jsx';
 import { startMorph } from '../morph.js';
 
 function Logo({ row }) {
@@ -52,8 +53,7 @@ function Slider({ t }) {
                 <div className="os-logo">
                   {r.logo ? <img src={r.logo.color} alt={r.name} style={{ height: Math.round(r.logo.h * 1.15) }} /> : <span className="os-name">{r.name}</span>}
                 </div>
-                <p className="fell os-type">{t(r.type)}</p>
-                <div className="os-foot mono"><span>{t(r.role)}</span><span className="os-open">{t(ui.open)}</span></div>
+                <div className="os-foot mono"><span>{t(r.role)}{r.selva && <> · <Selva h={25} /></>}</span><span className="os-open">{t(ui.open)}</span></div>
               </div>
             </Link>
           );
@@ -82,7 +82,7 @@ export default function Obras() {
         <Slider t={t} />
         <div className="obras-table">
         <div className="mono idx" style={{ fontSize: 10, opacity: 0.55, paddingBottom: 10 }}>
-          <span>{cols[0]}</span><span>{cols[1]}</span><span className="hide-m">{cols[2]}</span><span className="hide-m">{cols[3]}</span><span className="hide-m">{cols[4]}</span><span />
+          <span>{cols[0]}</span><span>{cols[1]}</span><span className="hide-m">{cols[2]}</span><span className="hide-m">{cols[3]}</span><span />
         </div>
         {obras.rows.map((r, i) => (
           <Link key={r.slug} className="row idx idx-row" to={`/obras/${r.slug}`} style={{ '--c': r.c }} onClick={(e) => startMorph(e, [
@@ -90,8 +90,7 @@ export default function Obras() {
           ])}>
             <span className="mono" style={{ fontSize: 11 }}>{String(i + 1).padStart(2, '0')}</span>
             <Logo row={r} />
-            <span className="fell hide-m" style={{ fontSize: 20 }}>{t(r.type)}</span>
-            <span className="mono hide-m" style={{ fontSize: 10, opacity: 0.7 }}>{t(r.role)}</span>
+            <span className="mono hide-m" style={{ fontSize: 10, color: 'rgba(24,22,20,.7)' }}>{t(r.role)}{r.selva && <> · <Selva h={25} /></>}</span>
             <span className="mono hide-m" style={{ fontSize: 11 }}>{t(r.period)}</span>
             <span className="mono" style={{ fontSize: 11, textAlign: 'right', color: '#B4271D' }}>{t(ui.open)}</span>
           </Link>

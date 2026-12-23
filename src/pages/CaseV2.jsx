@@ -12,6 +12,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { startMorph } from '../morph.js';
 import { useT, LangSwitch } from '../i18n.jsx';
 import { obras, sobre, ui } from '../data/content.js';
+import { SELVA_URL } from '../components/Selva.jsx';
 import Pic from '../components/Pic.jsx';
 import manifest from '../data/img-manifest.json';
 import './case2.css';
@@ -186,6 +187,9 @@ export default function CaseV2({ c }) {
           <p className="mono c2-meta">
             {row && <span>{t(row.period)}</span>}
             {links.map((r, i) => <span key={i} className="c2-meta-l" dangerouslySetInnerHTML={{ __html: t(r.v) }} />)}
+            {row?.selva && (
+              <span className="c2-meta-l c2-selva">{t(ui.madeAt)} <a className="lnk" href={SELVA_URL} target="_blank" rel="noopener">SELVA Agency ↗</a></span>
+            )}
           </p>
         </header>
       </div>

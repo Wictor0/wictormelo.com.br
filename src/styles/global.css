@@ -46,9 +46,13 @@ a{color:inherit}@media (hover:hover){a:hover{color:#B4271D}}
 .lg-musa{-webkit-mask-image:url(/assets/selva-musa-logo.svg);mask-image:url(/assets/selva-musa-logo.svg)}
 .lg-aika{-webkit-mask-image:url(/assets/selva-aika-logo.svg);mask-image:url(/assets/selva-aika-logo.svg)}
 .lg-scaffold{-webkit-mask-image:url(/assets/selva-play-logo.svg);mask-image:url(/assets/selva-play-logo.svg)}
+.lg-ibeji{-webkit-mask-image:url(/assets/selva-ibeji-logo.svg);mask-image:url(/assets/selva-ibeji-logo.svg)}
+/* selo da SELVA na cor do texto em volta */
+.idx .selva,.os-foot .selva{color:#181614}
+.selva{display:inline-block;vertical-align:middle;aspect-ratio:1;background:currentColor;-webkit-mask:url(/assets/selva-agency-selo.png) left center/contain no-repeat;mask:url(/assets/selva-agency-selo.png) left center/contain no-repeat}
 /* Musa e Aiká: o logo da marca já é cinza, então no hover ele só clareia para o cinza da obra (--c) */
 @media (hover:hover){.row:hover .lgw .lg:is(.lg-musa,.lg-aika){opacity:1;background-color:var(--c)}.row:hover .lgw:has(.lg-musa,.lg-aika) .lc{opacity:0}}
-.idx{display:grid;grid-template-columns:56px 1.4fr 1.4fr 1.4fr 150px 80px;gap:20px;align-items:center}
+.idx{display:grid;grid-template-columns:56px 1.4fr 1.4fr 190px 80px;gap:20px;align-items:center}
 .idx-row{padding:16px 0;border-top:1.5px solid #181614;text-decoration:none}
 @media (max-width:900px){.idx{grid-template-columns:40px minmax(0,1fr) auto}.idx .hide-m{display:none}.mos{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:180px}.mos>div{grid-column:auto!important;grid-row:auto!important}}
 .ofi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5px;background:rgba(239,230,214,.85);border:1.5px solid rgba(239,230,214,.85);margin-top:56px}
@@ -195,9 +199,8 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:#181614;-webkit-font-s
 .os-logo{height:56px;display:flex;align-items:center}
 .os-logo img{display:block;width:auto;max-width:100%;max-height:56px}
 .os-name{font-size:30px;font-weight:500;letter-spacing:-.02em;color:var(--c)}
-.os-type{margin:0;font-size:19px;line-height:1.25}
-.os-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:10px;padding-top:12px;border-top:1px solid rgba(24,22,20,.25)}
-.os-foot span:first-child{opacity:.7}
+.os-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;padding-top:12px;border-top:1px solid rgba(24,22,20,.25)}
+.os-foot>span:first-child{color:rgba(24,22,20,.7)}
 .os-open{color:var(--c);white-space:nowrap}
 .os-nav{display:flex;justify-content:space-between;align-items:center;margin:16px clamp(16px,4.5vw,64px) 0;font-size:11px}
 .os-nav button{width:44px;height:44px;border:1.5px solid #181614;background:transparent;color:inherit;font-size:16px;cursor:pointer}

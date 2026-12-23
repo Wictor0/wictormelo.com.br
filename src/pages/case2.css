@@ -160,7 +160,7 @@
 
 /* versão calma: uma cor só (a da obra, nas imagens), sem caixas; o resto é tinta e fio fino */
 .c2-prog{background:#181614}
-.c2-post .c2-head .c-tag{color:#181614}
+.c2-post .c2-head .c-tag{color:#181614;text-wrap:balance}
 .c2-meta{border-top:1px solid rgba(24,22,20,.18)}
 .c2-meta .lnk{color:inherit}
 .c2-hero{border:0}
@@ -213,3 +213,8 @@
 /* capa sem corte: a proporção vem da própria imagem */
 .c2-hero{aspect-ratio:auto;max-height:none}
 @media (max-width:900px){.c2-hero{aspect-ratio:auto}}
+
+/* crédito da agência: nome com link, na ponta direita da linha do cabeçalho */
+.c2-meta>.c2-selva{margin-left:auto}
+.c2-meta>.c2-selva::before{content:none}
+@media (max-width:900px){.c2-meta>.c2-selva{margin-left:0}}
